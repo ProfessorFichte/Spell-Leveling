@@ -1,0 +1,14 @@
+{
+  "type": "MODIFIER",
+  "modifiers": [
+    {
+      "projectile_perks": {
+        "ricochet": 1
+      },
+      "spell_pattern": "wizards:fireball"
+    }
+  ],
+  "range": 0.0,
+  "school": "spell_power:fire",
+  "tier": 4
+}

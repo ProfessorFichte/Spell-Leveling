@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spell Leveling Curve Explorer</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --panel: #ffffff; --ink: #24211c; --muted: #6d675c; --line: #ddd7ca;
+    --a: #d9641c; --b: #2f7fb8; --grid: #e9e4d8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17161a; --panel: #211f25; --ink: #ece8df; --muted: #a39d90; --line: #38353d; --a: #ff9a4d; --b: #6cbcf2; --grid: #2c2a31; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 0 0 12px; }
+  p.lead { color: var(--muted); margin: 0 0 24px; max-width: 64ch; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: 280px 1fr; gap: 20px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 13px; color: var(--muted); margin-top: 10px; }
+  label b { color: var(--ink); font-weight: 600; float: right; font-variant-numeric: tabular-nums; }
+  input[type=range], select { width: 100%; }
+  select { padding: 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+  canvas { width: 100%; height: 280px; display: block; }
+  pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 13px; margin: 12px 0 0; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .facts b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Curve Explorer</h1>
+  <p class="lead">Try out XP curves and bonus curves for Spell Leveling groups. Move the sliders, look at the chart, then copy the json into your group file. The math is the same as in the mod.</p>
+
+  <section>
+    <h2>XP curve</h2>
+    <div class="grid">
+      <div>
+        <label>Mode
+          <select id="xpMode">
+            <option value="percentage">percentage</option>
+            <option value="linear">linear</option>
+            <option value="double">double</option>
+            <option value="polynomial">polynomial</option>
+            <option value="stepped">stepped</option>
+            <option value="soft_cap">soft_cap</option>
+          </select>
+        </label>
+        <label>Max level shown <b id="xpMaxV"></b><input id="xpMax" type="range" min="5" max="100" value="50"></label>
+        <label data-for="percentage linear double polynomial stepped soft_cap">base <b id="xpBaseV"></b><input id="xpBase" type="range" min="1" max="50" value="5"></label>
+        <label data-for="linear stepped soft_cap">step <b id="xpStepV"></b><input id="xpStep" type="range" min="0" max="20" step="0.5" value="2"></label>
+        <label data-for="percentage soft_cap">factor <b id="xpFactorV"></b><input id="xpFactor" type="range" min="0" max="1" step="0.01" value="0.2"></label>
+        <label data-for="polynomial">exponent <b id="xpExpV"></b><input id="xpExp" type="range" min="0.5" max="3" step="0.05" value="1.5"></label>
+        <label data-for="stepped">interval <b id="xpIntV"></b><input id="xpInt" type="range" min="1" max="20" value="5"></label>
+        <label data-for="soft_cap">soft_cap_level <b id="xpSoftV"></b><input id="xpSoft" type="range" min="1" max="60" value="20"></label>
+      </div>
+      <div>
+        <canvas id="xpChart"></canvas>
+        <div class="facts">
+          <span>XP for the last level: <b id="xpLast"></b></span>
+          <span>XP in total: <b id="xpTotal"></b></span>
+          <span>Kills at 9 XP each: <b id="xpKills"></b></span>
+        </div>
+        <pre id="xpJson"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Bonus curve</h2>
+    <div class="grid">
+      <div>
+        <label>Mode
+          <select id="rwMode">
+            <option value="diminishing">diminishing</option>
+            <option value="linear">linear</option>
+            <option value="stepped">stepped</option>
+          </select>
+        </label>
+        <label>Max level shown <b id="rwMaxLevelV"></b><input id="rwMaxLevel" type="range" min="5" max="100" value="50"></label>
+        <label>max <b id="rwMaxV"></b><input id="rwMax" type="range" min="0" max="2" step="0.01" value="0.5"></label>
+        <label data-for="diminishing">rate <b id="rwRateV"></b><input id="rwRate" type="range" min="0.005" max="0.3" step="0.005" value="0.04"></label>
+        <label data-for="linear">reference_level <b id="rwRefV"></b><input id="rwRef" type="range" min="0" max="100" value="50"></label>
+        <label data-for="linear stepped">per_level <b id="rwPerV"></b><input id="rwPer" type="range" min="0" max="1" step="0.01" value="0.1"></label>
+        <label data-for="stepped">interval <b id="rwIntV"></b><input id="rwInt" type="range" min="1" max="25" value="10"></label>
+        <label>start (penalty) <b id="rwStartV"></b><input id="rwStart" type="range" min="-1" max="0" step="0.01" value="-0.2"></label>
+        <label>breakeven_level <b id="rwBreakV"></b><input id="rwBreak" type="range" min="0" max="50" value="10"></label>
+      </div>
+      <div>
+        <canvas id="rwChart"></canvas>
+        <div class="facts">
+          <span>At level 0: <b id="rwAt0"></b></span>
+          <span>Back to zero at level: <b id="rwZero"></b></span>
+          <span>At the last level: <b id="rwAtMax"></b></span>
+        </div>
+        <pre id="rwJson"></pre>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const num = id => parseFloat($(id).value);
+const javaRound = v => Math.max(1, Math.floor(v + 0.5));
+
+function xpCost(level, c) {
+  if (level <= 1) return 1;
+  const n = level - 1;
+  let v;
+  switch (c.mode) {
+    case 'linear': v = c.base + c.step * (n - 1); break;
+    case 'double': v = c.base * Math.pow(2, n - 1); break;
+    case 'percentage': v = c.base * Math.pow(1 + c.factor, n - 1); break;
+    case 'polynomial': v = c.base * Math.pow(n, c.exponent); break;
+    case 'stepped': v = c.base + c.step * Math.floor((n - 1) / Math.max(1, c.interval)); break;
+    case 'soft_cap': {
+      const before = c.base + c.step * (Math.min(n, c.soft) - 1);
+      v = n <= c.soft ? before : before * Math.pow(1 + c.factor, n - c.soft);
+    }
+  }
+  return javaRound(v);
+}
+
+function reward(level, c) {
+  const cap = v => c.max === 0 ? v : (c.max > 0 ? Math.min(v, c.max) : Math.max(v, c.max));
+  let r;
+  if (c.mode === 'diminishing') r = c.max * (1 - Math.pow(1 - c.rate, level));
+  else if (c.mode === 'linear') r = c.ref > 0 ? c.max * Math.min(level / c.ref, 1) : cap(c.per * level);
+  else r = cap(c.per * Math.floor(level / Math.max(1, c.interval)));
+  if (c.start !== 0 && c.breakeven > 0 && level < c.breakeven) r += c.start * (1 - level / c.breakeven);
+  return r;
+}
+
+function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+function draw(canvas, values, color, format) {
+  const ratio = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w * ratio; canvas.height = h * ratio;
+  const g = canvas.getContext('2d');
+  g.scale(ratio, ratio);
+  const pad = { l: 56, r: 12, t: 12, b: 28 };
+  let lo = Math.min(0, ...values), hi = Math.max(...values);
+  if (hi === lo) hi = lo + 1;
+  const x = i => pad.l + (w - pad.l - pad.r) * i / Math.max(1, values.length - 1);
+  const y = v => h - pad.b - (h - pad.t - pad.b) * (v - lo) / (hi - lo);
+  g.font = '12px system-ui, sans-serif';
+  g.fillStyle = css('--muted');
+  g.strokeStyle = css('--grid');
+  g.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const v = lo + (hi - lo) * i / 4;
+    g.beginPath(); g.moveTo(pad.l, y(v)); g.lineTo(w - pad.r, y(v)); g.stroke();
+    g.textAlign = 'right'; g.fillText(format(v), pad.l - 6, y(v) + 4);
+  }
+  g.textAlign = 'center';
+  const ticks = Math.min(10, values.length - 1);
+  for (let i = 0; i <= ticks; i++) {
+    const index = Math.round((values.length - 1) * i / ticks);
+    g.fillText(String(index + (canvas.dataset.first | 0)), x(index), h - 8);
+  }
+  if (lo < 0) {
+    g.strokeStyle = css('--muted');
+    g.beginPath(); g.moveTo(pad.l, y(0)); g.lineTo(w - pad.r, y(0)); g.stroke();
+  }
+  g.strokeStyle = color; g.lineWidth = 2; g.beginPath();
+  values.forEach((v, i) => i ? g.lineTo(x(i), y(v)) : g.moveTo(x(i), y(v)));
+  g.stroke();
+}
+
+function showFields(prefix, mode) {
+  document.querySelectorAll('label[data-for]').forEach(label => {
+    if (label.querySelector('input').id.startsWith(prefix)) {
+      label.classList.toggle('hidden', !label.dataset.for.split(' ').includes(mode));
+    }
+  });
+}
+
+const short = v => v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'k' : String(Math.round(v));
+const trim = v => parseFloat(v.toFixed(4));
+
+function update() {
+  const xp = { mode: $('xpMode').value, base: num('xpBase'), step: num('xpStep'), factor: num('xpFactor'), exponent: num('xpExp'), interval: num('xpInt'), soft: num('xpSoft') };
+  showFields('xp', xp.mode);
+  const xpMax = num('xpMax');
+  [['xpMaxV', xpMax], ['xpBaseV', xp.base], ['xpStepV', xp.step], ['xpFactorV', xp.factor], ['xpExpV', xp.exponent], ['xpIntV', xp.interval], ['xpSoftV', xp.soft]].forEach(([id, v]) => $(id).textContent = v);
+  const costs = []; let total = 1;
+  for (let level = 2; level <= xpMax; level++) { const c = xpCost(level, xp); costs.push(c); total += c; }
+  $('xpChart').dataset.first = 2;
+  draw($('xpChart'), costs, css('--a'), short);
+  $('xpLast').textContent = costs[costs.length - 1].toLocaleString('en');
+  $('xpTotal').textContent = total.toLocaleString('en');
+  $('xpKills').textContent = Math.ceil(total / 9).toLocaleString('en');
+  const xpFields = { percentage: ['base', 'factor'], linear: ['base', 'step'], double: ['base'], polynomial: ['base', 'exponent'], stepped: ['base', 'step', 'interval'], soft_cap: ['base', 'step', 'factor', 'soft_cap_level'] }[xp.mode];
+  const xpValues = { base: xp.base, step: xp.step, factor: xp.factor, exponent: xp.exponent, interval: xp.interval, soft_cap_level: xp.soft };
+  $('xpJson').textContent = '"xp_curve": { "mode": "' + xp.mode + '"' + xpFields.map(f => ', "' + f + '": ' + xpValues[f]).join('') + ' }';
+
+  const rw = { mode: $('rwMode').value, max: num('rwMax'), rate: num('rwRate'), ref: num('rwRef'), per: num('rwPer'), interval: num('rwInt'), start: num('rwStart'), breakeven: num('rwBreak') };
+  showFields('rw', rw.mode);
+  const rwMaxLevel = num('rwMaxLevel');
+  [['rwMaxLevelV', rwMaxLevel], ['rwMaxV', rw.max], ['rwRateV', rw.rate], ['rwRefV', rw.ref], ['rwPerV', rw.per], ['rwIntV', rw.interval], ['rwStartV', rw.start], ['rwBreakV', rw.breakeven]].forEach(([id, v]) => $(id).textContent = v);
+  const values = [];
+  for (let level = 0; level <= rwMaxLevel; level++) values.push(reward(level, rw));
+  $('rwChart').dataset.first = 0;
+  draw($('rwChart'), values, css('--b'), v => trim(v));
+  $('rwAt0').textContent = trim(values[0]);
+  const zero = values.findIndex(v => v >= 0);
+  $('rwZero').textContent = values[0] >= 0 ? 'no penalty' : zero < 0 ? 'never' : zero;
+  $('rwAtMax').textContent = trim(values[values.length - 1]);
+  const parts = [];
+  if (rw.mode !== 'diminishing') parts.push('"mode": "' + rw.mode + '"');
+  if (rw.start !== 0 && rw.breakeven > 0) parts.push('"start": ' + rw.start);
+  if (rw.max !== 0) parts.push('"max": ' + rw.max);
+  if (rw.mode === 'diminishing') parts.push('"rate": ' + rw.rate);
+  if (rw.mode === 'linear' && rw.ref > 0) parts.push('"reference_level": ' + rw.ref);
+  if (rw.mode === 'stepped' || (rw.mode === 'linear' && rw.ref === 0)) parts.push('"per_level": ' + rw.per);
+  if (rw.mode === 'stepped') parts.push('"interval": ' + rw.interval);
+  if (rw.start !== 0 && rw.breakeven > 0) parts.push('"breakeven_level": ' + rw.breakeven);
+  $('rwJson').textContent = '"power_multiplier": { ' + parts.join(', ') + ' }';
+}
+
+document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', update));
+window.addEventListener('resize', update);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', update);
+update();
+</script>
+</body>
+</html>

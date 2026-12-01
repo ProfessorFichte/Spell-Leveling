@@ -1,0 +1,21 @@
+# Gradle & build output
+.gradle/
+build/
+/libs
+
+# Dev runs
+/fabric/run/
+/neoforge/run/
+
+# IDE
+/.idea
+*.iml
+out/
+
+# Datagen cache & Architectury
+.cache/
+.architectury-transformer
+
+# Local only
+/backups/
+*.log

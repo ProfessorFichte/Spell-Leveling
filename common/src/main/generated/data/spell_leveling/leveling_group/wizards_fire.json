@@ -1,0 +1,204 @@
+{
+  "color": 16744480,
+  "group_level": {
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.max_health",
+        "per_level": 0.2
+      }
+    ],
+    "mode": "xp",
+    "modifiers": {
+      "critical_chance_bonus": {
+        "max": 0.1,
+        "mode": "linear",
+        "rate": 0.0,
+        "reference_level": 50
+      }
+    },
+    "passive_spells": [
+      "skill_tree_rpgs:fire_tier_1_passive_1",
+      "skill_tree_rpgs:fire_tier_1_passive_2",
+      "skill_tree_rpgs:fire_tier_2_passive_1",
+      "skill_tree_rpgs:fire_tier_2_passive_2",
+      "skill_tree_rpgs:fire_tier_3_passive_1",
+      "skill_tree_rpgs:fire_tier_3_passive_2"
+    ],
+    "rewards": [
+      {
+        "level": 20,
+        "spells": [
+          "spell_leveling:blast_mastery"
+        ]
+      }
+    ],
+    "xp_share": 0.5
+  },
+  "icon": "minecraft:blaze_powder",
+  "max_level": 50,
+  "spells": {
+    "wizards:fire_blast": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 1.5,
+          "start": -2.0
+        },
+        "critical_damage_bonus": {
+          "max": 0.4,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        }
+      }
+    },
+    "wizards:fire_breath": {
+      "modifiers": {
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        },
+        "range_add": {
+          "max": 3.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "wizards:fire_hydra": {
+      "modifiers": {
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        },
+        "summon_active_seconds_add": {
+          "max": 10.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "wizards:fire_meteor": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 5.0,
+          "start": -4.0
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        }
+      }
+    },
+    "wizards:fire_scorch": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "start": -1.0
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.6,
+          "rate": 0.04,
+          "start": -0.15
+        }
+      }
+    },
+    "wizards:fire_slash": {
+      "modifiers": {
+        "critical_chance_bonus": {
+          "max": 0.2,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        }
+      }
+    },
+    "wizards:fire_storm": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 4.0,
+          "start": -3.0
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        },
+        "range_add": {
+          "max": 2.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "wizards:fire_wall": {
+      "modifiers": {
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        },
+        "spawn_duration_add": {
+          "max": 8.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "wizards:fireball": {
+      "level_rewards": [
+        {
+          "level": 50,
+          "spells": [
+            "spell_leveling:fireball_mastery"
+          ]
+        }
+      ],
+      "modifiers": {
+        "critical_chance_bonus": {
+          "max": 0.15,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        }
+      }
+    }
+  },
+  "xp_curve": {
+    "factor": 0.2
+  }
+}

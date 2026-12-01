@@ -1,0 +1,136 @@
+{
+  "color": 7057482,
+  "icon": "archers:ranger_armor_head",
+  "max_level": 50,
+  "spells": {
+    "archers:barrage": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 3.0,
+          "start": -1.0
+        }
+      }
+    },
+    "archers:entangling_roots": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 5.4,
+          "start": -1.8
+        },
+        "effect_duration_add": {
+          "max": 1.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        },
+        "spawn_duration_add": {
+          "max": 4.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "archers:magic_arrow": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 2.4,
+          "start": -0.8
+        },
+        "critical_chance_bonus": {
+          "max": 0.2,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "critical_damage_bonus": {
+          "max": 0.4,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        },
+        "range_add": {
+          "max": 6.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "archers:power_shot": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 2.4,
+          "start": -0.8
+        },
+        "effect_duration_add": {
+          "max": 6.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "archers:rain_of_arrows": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 4.5,
+          "start": -1.5
+        },
+        "critical_chance_bonus": {
+          "max": 0.15,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        },
+        "range_add": {
+          "max": 8.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "archers:spirit_wolf": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 13.5,
+          "start": -4.5
+        },
+        "range_add": {
+          "max": 4.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    }
+  },
+  "xp_curve": {
+    "factor": 0.2
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "color": 8019136,
+  "icon": "minecraft:netherite_sword",
+  "max_level": 50,
+  "spells": {
+    "rogues:bear_trap": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 4.5,
+          "start": -1.5
+        },
+        "effect_duration_add": {
+          "max": 2.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        },
+        "spawn_duration_add": {
+          "max": 4.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "rogues:mutilate": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 3.6,
+          "start": -1.2
+        },
+        "melee_damage_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        }
+      }
+    },
+    "rogues:shadow_step": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 3.6,
+          "start": -1.2
+        },
+        "effect_duration_add": {
+          "max": 1.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "range_add": {
+          "max": 5.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "rogues:shock_powder": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 4.8,
+          "start": -1.6
+        },
+        "effect_duration_add": {
+          "max": 2.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "range_add": {
+          "max": 2.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "rogues:slice_and_dice": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 4.5,
+          "start": -1.5
+        }
+      }
+    },
+    "rogues:vanish": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 9.0,
+          "start": -3.0
+        },
+        "effect_duration_add": {
+          "max": 4.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    }
+  },
+  "xp_curve": {
+    "factor": 0.2
+  }
+}

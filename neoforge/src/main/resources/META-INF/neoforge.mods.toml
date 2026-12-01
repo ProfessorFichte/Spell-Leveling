@@ -1,0 +1,52 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+#issueTrackerURL = ""
+license = "MIT"
+
+[[mods]]
+modId = "spell_leveling"
+version = "${version}"
+displayName = "Spell Leveling"
+authors = "ProfessorFichte"
+description = '''
+Level up your spells by using them and make them stronger with every level.
+'''
+#logoFile = ""
+
+[[dependencies.spell_leveling]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.spell_leveling]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.spell_leveling]]
+modId = "spell_engine"
+type = "required"
+versionRange = "[1.10.9,1.11)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.spell_leveling]]
+modId = "spell_power"
+type = "required"
+versionRange = "[1.6.0,1.7)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.spell_leveling]]
+modId = "cloth_config"
+type = "required"
+versionRange = "[15,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[mixins]]
+config = "spell_leveling.mixins.json"

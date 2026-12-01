@@ -1,0 +1,186 @@
+{
+  "color": 8440048,
+  "icon": "minecraft:snowball",
+  "max_level": 50,
+  "spells": {
+    "wizards:frost_blizzard": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 4.8,
+          "start": -1.6
+        },
+        "effect_duration_add": {
+          "max": 3.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        },
+        "range_add": {
+          "max": 6.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "wizards:frost_elemental": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 9.0,
+          "start": -3.0
+        },
+        "range_add": {
+          "max": 4.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "wizards:frost_lance": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 2.4,
+          "start": -0.8
+        },
+        "critical_damage_bonus": {
+          "max": 0.4,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "effect_duration_add": {
+          "max": 3.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        },
+        "range_add": {
+          "max": 8.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "wizards:frost_nova": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 3.0,
+          "start": -1.0
+        },
+        "effect_duration_add": {
+          "max": 3.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        },
+        "range_add": {
+          "max": 2.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "wizards:frost_shard": {
+      "modifiers": {
+        "critical_chance_bonus": {
+          "max": 0.15,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        }
+      }
+    },
+    "wizards:frost_shield": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 9.0,
+          "start": -3.0
+        },
+        "effect_duration_add": {
+          "max": 4.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "wizards:frost_spikes": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 2.4,
+          "start": -0.8
+        },
+        "effect_duration_add": {
+          "max": 3.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        },
+        "spawn_duration_add": {
+          "max": 3.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "wizards:frostbolt": {
+      "modifiers": {
+        "effect_duration_add": {
+          "max": 3.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        }
+      }
+    }
+  },
+  "xp_curve": {
+    "factor": 0.2
+  }
+}

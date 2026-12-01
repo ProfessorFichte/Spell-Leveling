@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "spell_leveling",
+  "version": "${version}",
+  "name": "Spell Leveling",
+  "description": "Level up your spells by using them and make them stronger with every level.",
+  "authors": [
+    "ProfessorFichte"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.spell_leveling.fabric.SpellLevelingFabric"
+    ],
+    "client": [
+      "com.spell_leveling.fabric.client.SpellLevelingFabricClient"
+    ],
+    "fabric-datagen": [
+      "com.spell_leveling.fabric.SpellLevelingDataGenerator"
+    ],
+    "modmenu": [
+      "com.spell_leveling.fabric.client.SpellLevelingModMenu"
+    ]
+  },
+  "mixins": [
+    "spell_leveling.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "spell_engine": ">=1.10.9 <1.11",
+    "spell_power": ">=1.6.0 <1.7",
+    "fabric-api": "*",
+    "cloth-config": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}

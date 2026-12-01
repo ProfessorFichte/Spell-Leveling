@@ -1,0 +1,150 @@
+{
+  "color": 11563248,
+  "icon": "minecraft:amethyst_shard",
+  "max_level": 50,
+  "spells": {
+    "wizards:arcane_barrage": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 7.2,
+          "start": -2.4
+        },
+        "range_add": {
+          "max": 4.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "wizards:arcane_beam": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 3.0,
+          "start": -1.0
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        },
+        "range_add": {
+          "max": 6.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "wizards:arcane_blast": {
+      "modifiers": {
+        "critical_chance_bonus": {
+          "max": 0.15,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        }
+      }
+    },
+    "wizards:arcane_blink": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 3.6,
+          "start": -1.2
+        },
+        "teleport_distance_add": {
+          "max": 6.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "wizards:arcane_bolt": {
+      "modifiers": {
+        "critical_chance_bonus": {
+          "max": 0.15,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        }
+      }
+    },
+    "wizards:arcane_evocation": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 13.5,
+          "start": -4.5
+        }
+      }
+    },
+    "wizards:arcane_explosion": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 3.0,
+          "start": -1.0
+        },
+        "critical_damage_bonus": {
+          "max": 0.4,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        },
+        "range_add": {
+          "max": 2.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "wizards:arcane_missile": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 0.6,
+          "start": -0.2
+        },
+        "critical_chance_bonus": {
+          "max": 0.15,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        }
+      }
+    }
+  },
+  "xp_curve": {
+    "factor": 0.2
+  }
+}

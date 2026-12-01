@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "package": "com.spell_leveling.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "client": [
+    "SpellDescriptionMixin",
+    "SpellTooltipMixin"
+  ],
+  "mixins": [
+    "SpellImpactXpMixin",
+    "SpellSummonXpMixin",
+    "SpellCloudAccess",
+    "LivingEntityAccess",
+    "SummonedEntityXpMixin",
+    "LivingEntityXpMixin",
+    "SpellEstimationMixin",
+    "SpellModifiersMixin",
+    "SpellProjectileXpMixin",
+    "SpellProjectileSummonMixin",
+    "SpellCloudSummonMixin",
+    "MobCastControllerXpMixin",
+    "SpellCloudXpMixin",
+    "ArrowXpMixin",
+    "EntityRemoveXpMixin",
+    "MeleeXpMixin",
+    "ServerPlayerXpMixin",
+    "GrindstoneResultMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

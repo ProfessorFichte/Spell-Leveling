@@ -1,0 +1,148 @@
+{
+  "color": 15781984,
+  "icon": "minecraft:shield",
+  "max_level": 50,
+  "spells": {
+    "paladins:battle_banner": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 13.5,
+          "start": -4.5
+        },
+        "effect_attribute_multiplier": {
+          "max": 0.25,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "effect_duration_add": {
+          "max": 1.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "spawn_duration_add": {
+          "max": 8.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "paladins:blessed_strikes": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 3.6,
+          "start": -1.2
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        }
+      }
+    },
+    "paladins:divine_protection": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 9.0,
+          "start": -3.0
+        },
+        "effect_duration_add": {
+          "max": 4.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "paladins:flash_heal": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 1.8,
+          "start": -0.6
+        },
+        "critical_chance_bonus": {
+          "max": 0.15,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        },
+        "range_add": {
+          "max": 4.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "paladins:immolation": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 3.6,
+          "start": -1.2
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        },
+        "range_add": {
+          "max": 2.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    },
+    "paladins:judgement": {
+      "modifiers": {
+        "cooldown_duration_deduct": {
+          "breakeven_level": 10,
+          "max": 4.5,
+          "start": -1.5
+        },
+        "critical_damage_bonus": {
+          "max": 0.4,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "effect_duration_add": {
+          "max": 2.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
+        },
+        "range_add": {
+          "max": 4.0,
+          "mode": "linear",
+          "rate": 0.0,
+          "reference_level": 50
+        }
+      }
+    }
+  },
+  "xp_curve": {
+    "factor": 0.2
+  }
+}
