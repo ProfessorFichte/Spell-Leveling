@@ -48,7 +48,10 @@ public class LivingEntityXpMixin {
 
     @Inject(method = "onEffectUpdated", at = @At("TAIL"))
     private void spell_leveling$effectUpdated(MobEffectInstance instance, boolean forced, Entity source, CallbackInfo ci) {
-        EffectScaling.onApplied((LivingEntity) (Object) this, instance);
+        // Vanilla also calls this with forced = false every 600 ticks just to resync the duration.
+        if (forced) {
+            EffectScaling.onApplied((LivingEntity) (Object) this, instance);
+        }
     }
 
     @Inject(method = "onEffectRemoved", at = @At("TAIL"))

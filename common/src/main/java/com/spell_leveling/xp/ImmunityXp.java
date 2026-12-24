@@ -5,14 +5,17 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 
+import com.spell_leveling.SpellLeveling;
 import com.spell_leveling.config.ImpactConfig;
 import com.spell_leveling.group.LevelingGroups;
 import com.spell_leveling.mixin.LivingEntityAccess;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
@@ -24,6 +27,9 @@ import net.spell_engine.api.entity.LivingEntityImmunity;
 import net.spell_engine.api.spell.Spell;
 
 public final class ImmunityXp {
+    /** Effects that stop hits with their own code instead of Spell Engine's Protection. */
+    public static final TagKey<MobEffect> SHIELD_EFFECTS = TagKey.create(Registries.MOB_EFFECT, ResourceLocation.fromNamespaceAndPath(SpellLeveling.MOD_ID, "shields"));
+
     private static final class Shield {
         final UUID caster;
         final ResourceLocation spell;
@@ -32,7 +38,7 @@ public final class ImmunityXp {
         double xp;
         int hits;
         int effects;
-        long lastHit = Long.MIN_VALUE;
+        long lastHit = Long.MIN_VALUE / 2;
 
         Shield(UUID caster, ResourceLocation spell) {
             this.caster = caster;
@@ -80,7 +86,7 @@ public final class ImmunityXp {
     private static Holder<MobEffect> protection(String effectId) {
         ResourceLocation id = effectId == null ? null : ResourceLocation.tryParse(effectId);
         Holder<MobEffect> holder = id == null ? null : BuiltInRegistries.MOB_EFFECT.getHolder(id).orElse(null);
-        return holder != null && holder.unwrapKey().filter(Protection.PROTECTIONS::containsKey).isPresent() ? holder : null;
+        return holder != null && (holder.is(SHIELD_EFFECTS) || holder.unwrapKey().filter(Protection.PROTECTIONS::containsKey).isPresent()) ? holder : null;
     }
 
     // Has to be asked before the hit runs, a Protection effect can be used up by the hit it blocks.
@@ -98,6 +104,9 @@ public final class ImmunityXp {
             return true;
         }
         for (Holder<MobEffect> effect : target.getActiveEffectsMap().keySet()) {
+            if (effect.is(SHIELD_EFFECTS)) {
+                return true;
+            }
             Protection.Entry entry = effect.unwrapKey().map(Protection.PROTECTIONS::get).orElse(null);
             if (entry != null && (entry.protects() == null || source.is(entry.protects()))) {
                 return true;
