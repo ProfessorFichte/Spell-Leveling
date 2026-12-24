@@ -4,8 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
   "client": [
-    "SpellDescriptionMixin",
-    "SpellTooltipMixin"
+    "SpellTooltipLevelMixin"
   ],
   "mixins": [
     "SpellImpactXpMixin",
@@ -14,7 +13,6 @@
     "LivingEntityAccess",
     "SummonedEntityXpMixin",
     "LivingEntityXpMixin",
-    "SpellEstimationMixin",
     "SpellModifiersMixin",
     "SpellProjectileXpMixin",
     "SpellProjectileSummonMixin",

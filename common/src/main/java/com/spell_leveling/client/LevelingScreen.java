@@ -17,6 +17,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
@@ -46,8 +47,8 @@ public final class LevelingScreen extends Screen {
     }
 
     private record Tab(ResourceLocation id, LevelingGroup group, ItemStack icon, Component name, List<Row> rows, int groupLevel) {
-        ResourceLocation spellIcon() {
-            return group.spellIcon().map(SpellRender::iconTexture).orElse(null);
+        ResourceLocation texture() {
+            return group.iconTexture().or(() -> group.spellIcon().map(SpellRender::iconTexture)).orElse(null);
         }
     }
 
@@ -55,7 +56,7 @@ public final class LevelingScreen extends Screen {
     private ResourceLocation selectedGroup;
     private int left;
     private int top;
-    private static ResourceLocation lastGroup;
+    private boolean tabChanged;
     private int tabOffset;
     private PlayerSpellProgress builtFrom;
     private Map<ResourceLocation, LevelingGroup> builtGroups;
@@ -65,21 +66,40 @@ public final class LevelingScreen extends Screen {
     private int scroll;
     private boolean draggingScroller;
     private int ticks;
+    private final Screen parent;
 
     public LevelingScreen() {
+        this(null);
+    }
+
+    public LevelingScreen(@Nullable Screen parent) {
         super(Component.translatable("spell_leveling.screen.title"));
+        this.parent = parent;
+    }
+
+    @Override
+    public void onClose() {
+        if (minecraft != null) {
+            minecraft.setScreen(parent);
+        }
+    }
+
+    @Override
+    public void removed() {
+        if (tabChanged) {
+            tabChanged = false;
+            ClientSettings.save();
+        }
     }
 
     @Override
     protected void init() {
-        selectedGroup = lastGroup;
+        selectedGroup = ResourceLocation.tryParse(ClientSettings.get().gui.last_tab);
         revealSelected = true;
         left = (width - GuiTextures.WINDOW_WIDTH) / 2;
         top = Math.max(TAB_RISE, (height - GuiTextures.WINDOW_HEIGHT) / 2);
         tabLeft = addRenderableWidget(Button.builder(Component.literal("<"), button -> shiftTabs(-1)).bounds(left, tabY() + 4, ARROW_WIDTH, 20).build());
         tabRight = addRenderableWidget(Button.builder(Component.literal(">"), button -> shiftTabs(1)).bounds(left + GuiTextures.WINDOW_WIDTH - ARROW_WIDTH, tabY() + 4, ARROW_WIDTH, 20).build());
-        addRenderableWidget(Button.builder(Component.translatable("spell_leveling.screen.options"), button -> minecraft.setScreen(new SettingsScreen(this)))
-                .bounds(left + GuiTextures.WINDOW_WIDTH - 60, Math.min(top + GuiTextures.WINDOW_HEIGHT + 4, height - 20), 60, 16).build());
         refreshData();
         ClientRequests.requestProgress();
     }
@@ -227,8 +247,15 @@ public final class LevelingScreen extends Screen {
         }
         drawShadowed(graphics, selected.name(), left + GuiTextures.LIST_X, top + 7, 0xFF000000 | selected.group().color());
         if (selected.groupLevel() >= 0 && !GroupLevel.pooled(selected.group())) {
-            graphics.drawString(font, Component.translatable("spell_leveling.screen.group_level", selected.groupLevel()),
-                    left + GuiTextures.LIST_X + font.width(selected.name()) + 8, top + 7, 0xFF707070, false);
+            int levelX = left + GuiTextures.LIST_X + font.width(selected.name()) + 8;
+            int free = left + GuiTextures.TRACK_X + GuiTextures.SCROLLER_WIDTH - font.width(title) - 6 - levelX;
+            Component levelLabel = Component.translatable("spell_leveling.screen.group_level", selected.groupLevel());
+            if (font.width(levelLabel) > free) {
+                levelLabel = Component.translatable("spell_leveling.screen.group_level_short", selected.groupLevel());
+            }
+            if (font.width(levelLabel) <= free) {
+                graphics.drawString(font, levelLabel, levelX, top + 7, 0xFF707070, false);
+            }
         }
         drawRows(graphics, selected, mouseX, mouseY);
         drawScrollbar(graphics, selected);
@@ -247,8 +274,8 @@ public final class LevelingScreen extends Screen {
             int y = tabY();
             ResourceLocation texture = active ? GuiTextures.TAB_SELECTED : GuiTextures.TAB;
             graphics.blit(texture, x, y, 0f, 0f, GuiTextures.TAB_WIDTH, GuiTextures.TAB_HEIGHT, GuiTextures.TAB_WIDTH, GuiTextures.TAB_HEIGHT);
-            if (tab.spellIcon() != null) {
-                graphics.blit(tab.spellIcon(), x + 6, y + 8, 0f, 0f, 16, 16, 16, 16);
+            if (tab.texture() != null) {
+                graphics.blit(tab.texture(), x + 6, y + 8, 0f, 0f, 16, 16, 16, 16);
             } else {
                 graphics.renderItem(tab.icon(), x + 6, y + 8);
             }
@@ -283,9 +310,9 @@ public final class LevelingScreen extends Screen {
         int color = 0xFF000000 | tab.group().color();
         int textX = x + 26;
         if (row.groupRow()) {
-            ResourceLocation spellIcon = tab.spellIcon();
-            if (spellIcon != null) {
-                graphics.blit(spellIcon, x + 5, y + 7, 0f, 0f, 16, 16, 16, 16);
+            ResourceLocation texture = tab.texture();
+            if (texture != null) {
+                graphics.blit(texture, x + 5, y + 7, 0f, 0f, 16, 16, 16, 16);
             } else {
                 graphics.renderItem(tab.icon(), x + 5, y + 7);
             }
@@ -369,7 +396,8 @@ public final class LevelingScreen extends Screen {
                 ? Component.translatable("spell_leveling.screen.max_reached").withStyle(ChatFormatting.GRAY)
                 : Component.translatable("spell_leveling.screen.xp_detail", row.progress().xp(), row.needed(), row.progress().level() + 1).withStyle(ChatFormatting.GRAY));
         lines.add(Component.translatable("spell_leveling.screen.group_xp_source", Math.round(settings.xpShare() * 100)).withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC));
-        List<Component> modifiers = ModifierDisplay.lines(settings.modifiers(), row.progress().level(), row.maxLevel());
+        List<Component> modifiers = new ArrayList<>(ModifierDisplay.lines(settings.modifiers(), row.progress().level(), row.maxLevel()));
+        modifiers.addAll(ModifierDisplay.attributeLines(settings.attributes(), row.progress().level(), row.maxLevel()));
         if (!modifiers.isEmpty()) {
             lines.add(Component.empty());
             lines.add(Component.translatable("spell_leveling.screen.group_modifiers").withStyle(ChatFormatting.GOLD));
@@ -419,7 +447,10 @@ public final class LevelingScreen extends Screen {
         }
         LevelingGroup primaryGroup = LevelingGroups.all().get(row.primary());
         if (primaryGroup != null && primaryGroup.groupLevel().isPresent()) {
-            List<Component> groupModifiers = ModifierDisplay.lines(primaryGroup.groupLevel().get().modifiers(), GroupLevel.of(minecraft.player, row.primary(), primaryGroup), -1);
+            LevelingGroup.GroupLevelSettings groupSettings = primaryGroup.groupLevel().get();
+            int groupLevel = GroupLevel.of(minecraft.player, row.primary(), primaryGroup);
+            List<Component> groupModifiers = new ArrayList<>(ModifierDisplay.lines(groupSettings.modifiers(), groupLevel, -1));
+            groupModifiers.addAll(ModifierDisplay.attributeLines(groupSettings.attributes(), groupLevel, -1));
             if (!groupModifiers.isEmpty()) {
                 lines.add(Component.empty());
                 lines.add(Component.translatable("spell_leveling.screen.group_modifiers").withStyle(ChatFormatting.GOLD));
@@ -471,7 +502,8 @@ public final class LevelingScreen extends Screen {
             for (int i = 0; i < visibleTabs() && i + tabOffset < tabs.size(); i++) {
                 if (isOver((int) mouseX, (int) mouseY, tabX(i), tabY(), GuiTextures.TAB_WIDTH, GuiTextures.TAB_VISIBLE_HEIGHT)) {
                     selectedGroup = tabs.get(i + tabOffset).id();
-                    lastGroup = selectedGroup;
+                    ClientSettings.get().gui.last_tab = selectedGroup.toString();
+                    tabChanged = true;
                     scroll = 0;
                     return true;
                 }

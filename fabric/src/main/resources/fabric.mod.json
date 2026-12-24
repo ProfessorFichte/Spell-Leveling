@@ -7,6 +7,11 @@
   "authors": [
     "ProfessorFichte"
   ],
+  "contact": {
+    "homepage": "https://github.com/ProfessorFichte/Spell-Leveling",
+    "sources": "https://github.com/ProfessorFichte/Spell-Leveling",
+    "issues": "https://github.com/ProfessorFichte/Spell-Leveling/issues"
+  },
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
@@ -33,9 +38,18 @@
     "spell_engine": ">=1.10.9 <1.11",
     "spell_power": ">=1.6.0 <1.7",
     "fabric-api": "*",
+    "mrpg_lib": ">=2.9.0",
     "cloth-config": "*"
   },
   "suggests": {
     "modmenu": "*"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "https://discord.gg/AShKd5XrTu",
+        "modmenu.kofi": "https://ko-fi.com/fichteee"
+      }
+    }
   }
 }

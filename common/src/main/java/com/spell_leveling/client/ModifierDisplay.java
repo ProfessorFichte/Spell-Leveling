@@ -11,6 +11,9 @@ import com.spell_leveling.group.ModifierField;
 import com.spell_leveling.level.RewardCurve;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
@@ -29,6 +32,35 @@ public final class ModifierDisplay {
                 .sorted(Comparator.comparingInt(modifier -> modifier.getKey().ordinal()))
                 .forEach(modifier -> lines.add(line(modifier.getKey(), modifier.getValue(), level, maxLevel)));
         return lines;
+    }
+
+    public static List<Component> attributeLines(List<LevelingGroup.AttributeBonus> bonuses, int level, int maxLevel) {
+        List<Component> lines = new ArrayList<>();
+        for (LevelingGroup.AttributeBonus bonus : bonuses) {
+            Attribute attribute = BuiltInRegistries.ATTRIBUTE.getOptional(bonus.attribute()).orElse(null);
+            if (attribute == null || bonus.perLevel() == 0) {
+                continue;
+            }
+            MutableComponent line = Component.translatable(attribute.getDescriptionId()).withStyle(ChatFormatting.GRAY)
+                    .append(Component.literal(": ").withStyle(ChatFormatting.GRAY))
+                    .append(attributeValue(bonus, level));
+            if (maxLevel < 0 || level < maxLevel) {
+                line.append(Component.literal(" > ").withStyle(ChatFormatting.DARK_GRAY)).append(attributeValue(bonus, level + 1));
+            }
+            lines.add(line);
+        }
+        return lines;
+    }
+
+    private static Component attributeValue(LevelingGroup.AttributeBonus bonus, int level) {
+        double value = bonus.perLevel() * level;
+        boolean multiplied = bonus.operation() != AttributeModifier.Operation.ADD_VALUE;
+        String number = format(multiplied ? value * 100 : value);
+        if (value > 0) {
+            number = "+" + number;
+        }
+        ChatFormatting color = Math.abs(value) < 0.005 ? ChatFormatting.GRAY : value > 0 ? ChatFormatting.GREEN : ChatFormatting.RED;
+        return Component.literal(multiplied ? number + "%" : number).withStyle(color);
     }
 
     private static Component line(ModifierField field, RewardCurve curve, int level, int maxLevel) {

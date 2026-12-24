@@ -1,12 +1,13 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
-#issueTrackerURL = ""
+issueTrackerURL = "https://github.com/ProfessorFichte/Spell-Leveling/issues"
 license = "MIT"
 
 [[mods]]
 modId = "spell_leveling"
 version = "${version}"
 displayName = "Spell Leveling"
+displayURL = "https://github.com/ProfessorFichte/Spell-Leveling"
 authors = "ProfessorFichte"
 description = '''
 Level up your spells by using them and make them stronger with every level.
@@ -25,6 +26,13 @@ modId = "minecraft"
 type = "required"
 versionRange = "[1.21.1,1.21.2)"
 ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.spell_leveling]]
+modId = "mrpg_lib"
+type = "required"
+versionRange = "[2.9.0,)"
+ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.spell_leveling]]
