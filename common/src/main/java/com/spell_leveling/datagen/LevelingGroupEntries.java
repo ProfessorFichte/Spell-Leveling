@@ -189,7 +189,8 @@ public final class LevelingGroupEntries {
                     spell("frost_lance", mods().add(ModifierField.POWER_MULTIPLIER, power()).add(ModifierField.CRITICAL_DAMAGE_BONUS, linear(0.4, 50)).add(ModifierField.EFFECT_DURATION_ADD, linear(3, 50)).add(ModifierField.RANGE_ADD, linear(8, 50)).add(ModifierField.COOLDOWN_DURATION_DEDUCT, cooldown(8))),
                     spell("frost_blizzard", mods().add(ModifierField.POWER_MULTIPLIER, power()).add(ModifierField.EFFECT_DURATION_ADD, linear(3, 50)).add(ModifierField.RANGE_ADD, linear(6, 50)).add(ModifierField.COOLDOWN_DURATION_DEDUCT, cooldown(16))),
                     spell("frost_elemental", mods().add(ModifierField.RANGE_ADD, linear(4, 50)).add(ModifierField.COOLDOWN_DURATION_DEDUCT, cooldown(30))),
-                    spell("frostbolt", mods().add(ModifierField.POWER_MULTIPLIER, power()).add(ModifierField.EFFECT_DURATION_ADD, linear(3, 50))))));
+                    spell("frostbolt", mods().add(ModifierField.POWER_MULTIPLIER, power()).add(ModifierField.EFFECT_DURATION_ADD, linear(3, 50)))))
+            .withSpellIcon(ResourceLocation.fromNamespaceAndPath("wizards", "frostbolt")));
 
     private static final class Mods {
         private final Map<ModifierField, RewardCurve> curves = new LinkedHashMap<>();

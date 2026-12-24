@@ -11,8 +11,10 @@ public final class XpState {
         XpThrottle.clear();
         ChannelXp.clear();
         SummonCast.clear();
+        StashXp.clear();
         DeliveryXp.clear();
         ImmunityXp.clear();
+        XpRemainder.clear();
         LevelingSync.clear();
         XpScope.reset();
     }
@@ -20,6 +22,7 @@ public final class XpState {
     public static void onLogout(ServerPlayer player) {
         ChannelXp.closeAll(player);
         ImmunityXp.closeAll(player);
+        XpRemainder.forget(player.getUUID());
         LevelingSync.flush(player);
         LevelingSync.forget(player.getUUID());
         ProgressRequestPayload.forget(player.getUUID());

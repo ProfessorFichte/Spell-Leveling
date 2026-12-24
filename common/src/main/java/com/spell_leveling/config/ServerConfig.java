@@ -32,8 +32,7 @@ public class ServerConfig implements ConfigData {
         general.global_multiplier = Math.max(0, general.global_multiplier);
         cast.xp = Math.max(0, cast.xp);
         cast.throttle_ticks = Math.max(0, cast.throttle_ticks);
-        grindstone.xp = Math.max(0, grindstone.xp);
-        grindstone.tier_bonus = Math.max(0, grindstone.tier_bonus);
+        grindstone.xp_per_tier = Math.max(0, grindstone.xp_per_tier);
         cooldown_weight.reference_seconds = Math.max(0, cooldown_weight.reference_seconds);
         cooldown_weight.exponent = Math.max(0, cooldown_weight.exponent);
         cooldown_weight.min_factor = Math.max(0, cooldown_weight.min_factor);
@@ -49,10 +48,10 @@ public class ServerConfig implements ConfigData {
         @Comment("Multiplier applied to all XP gained from every source. 1.0 means no change.")
         public double global_multiplier = 1.0;
 
-        @Comment("Show the level up message above the hotbar.")
+        @Comment("Show level up messages: spell level ups above the hotbar, group level ups and unlocked rewards in chat. Players can override this for themselves in client.json5.")
         public boolean level_up_message = true;
 
-        @Comment("Play a sound when a spell levels up.")
+        @Comment("Play a sound when a spell levels up. Players can override this for themselves in client.json5.")
         public boolean level_up_sound = true;
 
         @Comment("Log every XP decision with the [SL-XP] tag. Useful for finding why a spell gave no XP.")
@@ -71,11 +70,8 @@ public class ServerConfig implements ConfigData {
         @Comment("Turn grindstone XP on or off.")
         public boolean enabled = true;
 
-        @Comment("XP for every spell on the grinded item.")
-        public double xp = 5;
-
-        @Comment("Extra XP per spell tier, so higher tier scrolls give more.")
-        public double tier_bonus = 2;
+        @Comment("XP per spell tier for every spell on the grinded item. A spell without a tier counts as tier 1.")
+        public double xp_per_tier = 10;
     }
 
     public static class CooldownWeight {

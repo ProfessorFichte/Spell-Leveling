@@ -60,6 +60,15 @@ public final class LevelingCommands {
                                 .then(Commands.literal("group").then(Commands.argument("group", ResourceLocationArgument.id()).suggests(GROUPS)
                                         .executes(context -> groupChange(context, "reset", (progress, group, entry) -> progress.reset()))))))
                 .then(Commands.literal("group")
+                        .then(Commands.literal("pool")
+                                .then(Commands.literal("level")
+                                        .then(Commands.literal("set").then(groupTarget(IntegerArgumentType.integer(0, SpellProgress.MAX_LEVEL), "level", (context, level) -> poolChange(context, "level set",
+                                                (progress, group, entry) -> progress.setLevel(level, group.maxLevelOf(entry))))))
+                                        .then(Commands.literal("add").then(groupTarget(IntegerArgumentType.integer(1, SpellProgress.MAX_LEVEL), "level", (context, level) -> poolChange(context, "level add",
+                                                (progress, group, entry) -> progress.addLevels(level, group.xpCurveOf(entry), group.maxLevelOf(entry)))))))
+                                .then(Commands.literal("xp")
+                                        .then(Commands.literal("add").then(groupTarget(LongArgumentType.longArg(1, MAX_XP), "amount", (context, amount) -> poolChange(context, "xp add",
+                                                (progress, group, entry) -> progress.addXp(amount, group.xpCurveOf(entry), group.maxLevelOf(entry))))))))
                         .then(Commands.literal("level")
                                 .then(Commands.literal("set").then(groupTarget(IntegerArgumentType.integer(0, SpellProgress.MAX_LEVEL), "level", (context, level) -> groupChange(context, "level set",
                                         (progress, group, entry) -> progress.setLevel(level, group.maxLevelOf(entry))))))
@@ -102,21 +111,39 @@ public final class LevelingCommands {
         return apply(context, List.of(spell), resolved.group(), change, action, spell.toString());
     }
 
-    private static int groupChange(CommandContext<CommandSourceStack> context, String action, Change change) throws CommandSyntaxException {
-        ResourceLocation id = ResourceLocationArgument.getId(context, "group");
+    private static LevelingGroup requireGroup(ResourceLocation id) throws CommandSyntaxException {
         LevelingGroup group = LevelingGroups.all().get(id);
         if (group == null) {
             throw new SimpleCommandExceptionType(Component.literal("Unknown leveling group " + id)).create();
         }
+        return group;
+    }
+
+    private static int poolChange(CommandContext<CommandSourceStack> context, String action, Change change) throws CommandSyntaxException {
+        ResourceLocation id = ResourceLocationArgument.getId(context, "group");
+        LevelingGroup group = requireGroup(id);
+        if (!GroupLevel.pooled(group)) {
+            throw new SimpleCommandExceptionType(Component.literal("Leveling group " + id + " has no XP bar of its own")).create();
+        }
+        changePool(context, id, group, change);
+        return apply(context, List.of(), group, change, action, "the bar of group " + id);
+    }
+
+    private static void changePool(CommandContext<CommandSourceStack> context, ResourceLocation id, LevelingGroup group, Change change) throws CommandSyntaxException {
+        LevelingSavedData data = LevelingSavedData.of(context.getSource().getServer());
+        for (ServerPlayer player : EntityArgument.getPlayers(context, "targets")) {
+            change.apply(data.of(player.getUUID()).of(GroupLevel.poolKey(id)), group, GroupLevel.poolEntry(group));
+        }
+    }
+
+    private static int groupChange(CommandContext<CommandSourceStack> context, String action, Change change) throws CommandSyntaxException {
+        ResourceLocation id = ResourceLocationArgument.getId(context, "group");
+        LevelingGroup group = requireGroup(id);
         List<ResourceLocation> spells = group.spells().keySet().stream()
                 .filter(spell -> LevelingGroups.forSpell(spell).map(resolved -> resolved.groupId().equals(id)).orElse(false))
                 .toList();
-        Collection<ServerPlayer> targets = EntityArgument.getPlayers(context, "targets");
         if (GroupLevel.pooled(group)) {
-            LevelingSavedData data = LevelingSavedData.of(context.getSource().getServer());
-            for (ServerPlayer player : targets) {
-                change.apply(data.of(player.getUUID()).of(GroupLevel.poolKey(id)), group, GroupLevel.poolEntry(group));
-            }
+            changePool(context, id, group, change);
         }
         return apply(context, spells, group, change, action, "group " + id);
     }

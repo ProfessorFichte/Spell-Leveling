@@ -21,6 +21,7 @@ public final class XpScope {
         private Vec3 casterStart;
         private Vec3 targetStart;
         private float targetHealth = -1;
+        private int amplifierBefore = -1;
         private final Set<UUID> damaged = new HashSet<>();
 
         private Frame(ServerPlayer caster, ResourceLocation spellId, boolean summon, boolean melee, Frame previous) {
@@ -57,6 +58,14 @@ public final class XpScope {
 
         public float targetHealth() {
             return targetHealth;
+        }
+
+        public int amplifierBefore() {
+            return amplifierBefore;
+        }
+
+        void recordAmplifier(int amplifier) {
+            amplifierBefore = amplifier;
         }
 
         public void recordDamaged(UUID target) {

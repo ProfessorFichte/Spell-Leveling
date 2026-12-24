@@ -28,6 +28,10 @@ public final class LevelingSync {
         sender = platformSender;
     }
 
+    public static void send(ServerPlayer player, CustomPacketPayload payload) {
+        sender.send(player, payload);
+    }
+
     public static void syncGroups(ServerPlayer player) {
         sender.send(player, new GroupsSyncPayload(LevelingGroups.all()));
     }

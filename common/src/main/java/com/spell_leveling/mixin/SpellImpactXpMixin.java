@@ -81,6 +81,7 @@ public class SpellImpactXpMixin {
         boolean performed;
         try {
             XpScope.capture(caster, target);
+            ImpactXp.beforeImpact(target, impact);
             performed = original.call(world, caster, target, spell, impact, context, trackers);
             if (performed && caster instanceof ServerPlayer && target != null && !summoned) {
                 DeliveryXp.recordHit(target);

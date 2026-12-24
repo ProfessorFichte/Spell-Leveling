@@ -21,6 +21,7 @@ import com.spell_leveling.SpellLeveling;
 import com.spell_leveling.command.LevelingCommands;
 import com.spell_leveling.group.LevelingGroupLoader;
 import com.spell_leveling.network.GroupsSyncPayload;
+import com.spell_leveling.network.LevelUpPayload;
 import com.spell_leveling.network.LevelingSync;
 import com.spell_leveling.network.ProgressRequestPayload;
 import com.spell_leveling.network.ProgressSyncPayload;
@@ -56,5 +57,6 @@ public final class SpellLevelingNeoForge {
         registrar.playToClient(GroupsSyncPayload.TYPE, GroupsSyncPayload.CODEC, (payload, context) -> context.enqueueWork(payload::handle));
         registrar.playToServer(ProgressRequestPayload.TYPE, ProgressRequestPayload.CODEC, (payload, context) -> context.enqueueWork(() -> payload.handle((ServerPlayer) context.player())));
         registrar.playToClient(ProgressSyncPayload.TYPE, ProgressSyncPayload.CODEC, (payload, context) -> context.enqueueWork(() -> payload.handle(context.player())));
+        registrar.playToClient(LevelUpPayload.TYPE, LevelUpPayload.CODEC, (payload, context) -> context.enqueueWork(() -> payload.handle(context.player())));
     }
 }

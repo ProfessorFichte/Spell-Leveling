@@ -17,6 +17,25 @@ import net.spell_engine.api.spell.Spell;
 import net.spell_engine.internals.SpellModifiers;
 
 public final class ImpactXp {
+    public static void beforeImpact(Entity target, Spell.Impact impact) {
+        XpScope.Frame frame = XpScope.current();
+        if (frame != null && impact != null && impact.action != null && impact.action.status_effect != null) {
+            frame.recordAmplifier(amplifierOf(target, impact.action.status_effect));
+        }
+    }
+
+    private static int amplifierOf(Entity target, Spell.Impact.Action.StatusEffect effect) {
+        ResourceLocation id = effect.effect_id == null ? null : ResourceLocation.tryParse(effect.effect_id);
+        Holder<MobEffect> holder = id == null ? null : BuiltInRegistries.MOB_EFFECT.getHolder(id).orElse(null);
+        MobEffectInstance instance = holder == null || !(target instanceof LivingEntity living) ? null : living.getEffect(holder);
+        return instance == null ? -1 : instance.getAmplifier();
+    }
+
+    private static boolean isStash(Holder<Spell> spell) {
+        Spell.Delivery delivery = spell == null ? null : spell.value().deliver;
+        return delivery != null && delivery.type == Spell.Delivery.Type.STASH_EFFECT;
+    }
+
     public static void onImpact(LivingEntity caster, Entity target, Holder<Spell> spell, Spell.Impact impact) {
         XpScope.Frame frame = XpScope.current();
         XpConfig config = XpSettings.get();
@@ -77,6 +96,17 @@ public final class ImpactXp {
         }
         if (action.type == Spell.Impact.Action.Type.STATUS_EFFECT && !frame.summon() && target == frame.caster()) {
             ResourceLocation spellId = frame.spellId();
+            if (isStash(spell)) {
+                if (amplifierOf(target, action.status_effect) <= frame.amplifierBefore()) {
+                    return;
+                }
+                double paid = StashXp.limit(frame.caster().getUUID(), spellId, base * config.impact.status_effect.self_buff_factor,
+                        config.impact.status_effect.stash_max_xp, frame.caster().level().getGameTime());
+                if (paid > 0) {
+                    XpEngine.award(frame.caster(), spellId, paid, XpDebug.on() ? "stash_effect, base " + String.format("%.2f", base) : null);
+                }
+                return;
+            }
             if (!ChannelXp.stack(frame.caster(), spellId, base)) {
                 XpEngine.award(frame.caster(), spellId, base * config.impact.status_effect.self_buff_factor, XpDebug.on() ? "self_status_effect, base " + String.format("%.2f", base) : null);
             }

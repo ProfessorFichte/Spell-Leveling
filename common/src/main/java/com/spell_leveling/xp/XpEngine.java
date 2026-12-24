@@ -1,5 +1,7 @@
 package com.spell_leveling.xp;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Optional;
 
 import com.spell_leveling.group.LevelingGroup;
@@ -7,14 +9,13 @@ import com.spell_leveling.group.LevelingGroups;
 import com.spell_leveling.level.GroupLevel;
 import com.spell_leveling.level.LevelingSavedData;
 import com.spell_leveling.level.SpellProgress;
+import com.spell_leveling.network.LevelUpPayload;
 import com.spell_leveling.network.LevelingSync;
 
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.spell_engine.api.spell.Spell;
 
 public final class XpEngine {
@@ -62,34 +63,36 @@ public final class XpEngine {
             }
             return;
         }
-        long amount = Math.max(1, Math.round(scaled));
+        long amount = XpRemainder.atLeastOne(player.getUUID(), spellId, scaled);
         int maxLevel = found.group().maxLevelOf(found.entry());
         SpellProgress progress = LevelingSavedData.of(player.server).of(player.getUUID()).of(spellId);
         int before = progress.level();
-        ResourceLocation groupId = LevelingGroups.groupsOf(spellId).isEmpty() ? null : LevelingGroups.groupsOf(spellId).get(0);
-        int groupBefore = groupId == null ? 0 : GroupLevel.of(player, groupId);
+        Map<ResourceLocation, Integer> groupsBefore = new LinkedHashMap<>();
+        LevelingGroups.groupsOf(spellId).forEach(id -> groupsBefore.put(id, GroupLevel.of(player, id)));
         int gained = progress.addXp(amount, found.group().xpCurveOf(found.entry()), maxLevel);
         if (XpDebug.on()) {
             String needed = progress.atMax(maxLevel) ? "MAX" : String.valueOf(found.group().xpCurveOf(found.entry()).xpToReach(progress.level() + 1));
             XpDebug.log(player.getName().getString() + " " + spellId.getPath() + " +" + amount + " (" + source + ", base " + String.format("%.2f", baseXp) + " x" + String.format("%.2f", cooldownFactor) + " cooldown x" + config.server.general.global_multiplier + " global x" + found.group().xpMultiplierOf(found.entry()) + " group) -> lvl " + progress.level() + " xp " + progress.xp() + "/" + needed);
         }
         LevelingSync.queue(player, spellId);
-        LevelingGroup primaryGroup = groupId == null ? null : LevelingGroups.all().get(groupId);
-        if (GroupLevel.pooled(primaryGroup)) {
-            long shared = Math.round(amount * primaryGroup.groupLevel().get().xpShare());
-            GroupLevel.addPoolXp(player, groupId, primaryGroup, shared);
+        boolean groupChanged = false;
+        for (Map.Entry<ResourceLocation, Integer> entry : groupsBefore.entrySet()) {
+            ResourceLocation groupId = entry.getKey();
+            LevelingGroup group = LevelingGroups.all().get(groupId);
+            if (GroupLevel.pooled(group)) {
+                double share = amount * group.groupLevel().get().xpShare();
+                GroupLevel.addPoolXp(player, groupId, group, XpRemainder.whole(player.getUUID(), GroupLevel.poolKey(groupId), share));
+            }
+            groupChanged |= GroupLevel.of(player, groupId) != entry.getValue();
         }
-        int groupNow = groupId == null ? 0 : GroupLevel.of(player, groupId);
-        if (gained > 0 || groupNow != groupBefore) {
+        if (gained > 0 || groupChanged) {
             GroupLevel.refreshAttributes(player);
         }
         if (gained > 0) {
             notifyLevelUp(player, spellId, progress.level(), config);
             notifyRewards(player, spellId, found.entry(), before, progress.level(), config);
         }
-        if (groupId != null) {
-            notifyGroupLevel(player, groupId, groupBefore, groupNow, config);
-        }
+        groupsBefore.forEach((groupId, groupBefore) -> notifyGroupLevel(player, groupId, groupBefore, GroupLevel.of(player, groupId), config));
     }
 
     private static void payPassive(ServerPlayer player, ResourceLocation spellId, ResourceLocation groupId, double baseXp, String source) {
@@ -102,7 +105,7 @@ public final class XpEngine {
         if (scaled <= 0) {
             return;
         }
-        long amount = Math.max(1, Math.round(scaled));
+        long amount = XpRemainder.atLeastOne(player.getUUID(), GroupLevel.poolKey(groupId), scaled);
         int before = GroupLevel.of(player, groupId, group);
         GroupLevel.addPoolXp(player, groupId, group, amount);
         int now = GroupLevel.of(player, groupId, group);
@@ -117,16 +120,16 @@ public final class XpEngine {
 
     private static void notifyGroupLevel(ServerPlayer player, ResourceLocation groupId, int before, int now, XpConfig config) {
         LevelingGroup group = LevelingGroups.all().get(groupId);
-        if (now <= before || group == null || group.groupLevel().isEmpty() || !config.server.general.level_up_message) {
+        if (now <= before || group == null || group.groupLevel().isEmpty()) {
             return;
         }
         Component name = Component.translatable(LevelingGroup.translationKey(groupId));
-        player.sendSystemMessage(Component.translatable("spell_leveling.group_level_up", name, now));
+        notify(player, Component.translatable("spell_leveling.group_level_up", name, now), false, config);
         for (LevelingGroup.LevelReward reward : group.groupLevel().get().rewards()) {
             if (reward.level() > before && reward.level() <= now) {
                 for (ResourceLocation unlocked : reward.spells()) {
                     Component rewardName = Component.translatable("spell." + unlocked.getNamespace() + "." + unlocked.getPath() + ".name");
-                    player.sendSystemMessage(Component.translatable("spell_leveling.group_reward_unlocked", name, reward.level(), rewardName));
+                    notify(player, Component.translatable("spell_leveling.group_reward_unlocked", name, reward.level(), rewardName), false, config);
                 }
             }
         }
@@ -137,27 +140,23 @@ public final class XpEngine {
     }
 
     private static void notifyRewards(ServerPlayer player, ResourceLocation spellId, LevelingGroup.SpellEntry entry, int before, int now, XpConfig config) {
-        if (!config.server.general.level_up_message) {
-            return;
-        }
         Component name = Component.translatable("spell." + spellId.getNamespace() + "." + spellId.getPath() + ".name");
         for (LevelingGroup.LevelReward reward : entry.levelRewards()) {
             if (reward.level() > before && reward.level() <= now) {
                 for (ResourceLocation unlocked : reward.spells()) {
                     Component rewardName = Component.translatable("spell." + unlocked.getNamespace() + "." + unlocked.getPath() + ".name");
-                    player.sendSystemMessage(Component.translatable("spell_leveling.reward_unlocked", name, reward.level(), rewardName));
+                    notify(player, Component.translatable("spell_leveling.reward_unlocked", name, reward.level(), rewardName), false, config);
                 }
             }
         }
     }
 
     private static void notifyLevelUp(ServerPlayer player, ResourceLocation spellId, int level, XpConfig config) {
-        if (config.server.general.level_up_message) {
-            Component name = Component.translatable("spell." + spellId.getNamespace() + "." + spellId.getPath() + ".name");
-            player.displayClientMessage(Component.translatable("spell_leveling.level_up", name, level), true);
-        }
-        if (config.server.general.level_up_sound) {
-            player.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.4f, 1.4f);
-        }
+        Component name = Component.translatable("spell." + spellId.getNamespace() + "." + spellId.getPath() + ".name");
+        notify(player, Component.translatable("spell_leveling.level_up", name, level), true, config);
+    }
+
+    private static void notify(ServerPlayer player, Component message, boolean spellLevelUp, XpConfig config) {
+        LevelingSync.send(player, new LevelUpPayload(message, spellLevelUp, config.server.general.level_up_message, config.server.general.level_up_sound));
     }
 }

@@ -13,6 +13,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 public record LevelingGroup(
         ResourceLocation icon,
         Optional<ResourceLocation> spellIcon,
+        Optional<ResourceLocation> iconTexture,
         int color,
         int maxLevel,
         double xpMultiplier,
@@ -21,11 +22,15 @@ public record LevelingGroup(
         Optional<GroupLevelSettings> groupLevel
 ) {
     public LevelingGroup(ResourceLocation icon, int color, int maxLevel, double xpMultiplier, XpCurve xpCurve, Map<ResourceLocation, SpellEntry> spells) {
-        this(icon, Optional.empty(), color, maxLevel, xpMultiplier, xpCurve, spells, Optional.empty());
+        this(icon, Optional.empty(), Optional.empty(), color, maxLevel, xpMultiplier, xpCurve, spells, Optional.empty());
     }
 
     public LevelingGroup withGroupLevel(GroupLevelSettings settings) {
-        return new LevelingGroup(icon, spellIcon, color, maxLevel, xpMultiplier, xpCurve, spells, Optional.of(settings));
+        return new LevelingGroup(icon, spellIcon, iconTexture, color, maxLevel, xpMultiplier, xpCurve, spells, Optional.of(settings));
+    }
+
+    public LevelingGroup withSpellIcon(ResourceLocation spell) {
+        return new LevelingGroup(icon, Optional.of(spell), iconTexture, color, maxLevel, xpMultiplier, xpCurve, spells, groupLevel);
     }
 
     public enum GroupLevelMode {

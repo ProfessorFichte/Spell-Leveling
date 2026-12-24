@@ -6,13 +6,19 @@ import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffect;
+import net.spell_engine.api.tags.SpellEngineItemTags;
 
 import com.spell_leveling.config.ConfigLang;
 import com.spell_leveling.datagen.LevelingGroupEntries;
 import com.spell_leveling.datagen.LevelingGroupProvider;
 import com.spell_leveling.datagen.RewardSpellProvider;
 import com.spell_leveling.group.LevelingGroup;
+import com.spell_leveling.xp.ImmunityXp;
 
 public final class SpellLevelingDataGenerator implements DataGeneratorEntrypoint {
     @Override
@@ -20,7 +26,31 @@ public final class SpellLevelingDataGenerator implements DataGeneratorEntrypoint
         FabricDataGenerator.Pack pack = generator.createPack();
         pack.addProvider((FabricDataOutput output) -> new LevelingGroupProvider(output));
         pack.addProvider(LangProvider::new);
+        pack.addProvider(EffectTagProvider::new);
+        pack.addProvider(ItemTagProvider::new);
         pack.addProvider((FabricDataOutput output) -> new RewardSpellProvider(output));
+    }
+
+    private static final class EffectTagProvider extends FabricTagProvider<MobEffect> {
+        private EffectTagProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+            super(output, Registries.MOB_EFFECT, registries);
+        }
+
+        @Override
+        protected void addTags(HolderLookup.Provider registries) {
+            getOrCreateTagBuilder(ImmunityXp.SHIELD_EFFECTS).addOptional(ResourceLocation.fromNamespaceAndPath("wizards", "frost_shield"));
+        }
+    }
+
+    private static final class ItemTagProvider extends FabricTagProvider.ItemTagProvider {
+        private ItemTagProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+            super(output, registries);
+        }
+
+        @Override
+        protected void addTags(HolderLookup.Provider registries) {
+            getOrCreateTagBuilder(SpellEngineItemTags.GRINDABLE).addOptionalTag(SpellEngineItemTags.SPELL_BOOK);
+        }
     }
 
     private static final class LangProvider extends FabricLanguageProvider {
@@ -33,6 +63,8 @@ public final class SpellLevelingDataGenerator implements DataGeneratorEntrypoint
             builder.add("spell_leveling.level_up", "%s reached level %s");
             builder.add("key.categories.spell_leveling", "Spell Leveling");
             builder.add("key.spell_leveling.open", "Open Spell Leveling");
+            builder.add("hub.spell_leveling.name", "Spell Leveling");
+            builder.add("hub.spell_leveling.description", "Levels and rewards of your spells");
             builder.add("spell_leveling.screen.title", "Spell Leveling");
             builder.add("spell_leveling.screen.empty", "No spells discovered yet. Use a spell that can be leveled and it will show up here.");
             builder.add("spell_leveling.screen.level", "Level %s / %s");
@@ -54,22 +86,10 @@ public final class SpellLevelingDataGenerator implements DataGeneratorEntrypoint
             builder.add("spell_leveling.group_reward_unlocked", "%s group level %s: unlocked %s");
             builder.add("spell_leveling.screen.rewards", "Level rewards");
             builder.add("spell_leveling.screen.reward", "Level %s: %s");
-            builder.add("spell_leveling.screen.options", "Options");
             builder.add("spell_leveling.tooltip.level", "Spell Level %s / %s");
             builder.add("spell_leveling.tooltip.level_unbounded", "Spell Level %s");
             builder.add("spell_leveling.hud.level", "Lv %s");
-            builder.add("spell_leveling.hud.sample.short", "Fireball");
-            builder.add("spell_leveling.hud.sample.medium", "Frost Shield");
-            builder.add("spell_leveling.hud.sample.long", "Arcane Missile Barrage");
-            builder.add("spell_leveling.hud_screen.title", "Move the Spell Leveling HUD");
-            builder.add("spell_leveling.hud_screen.hint", "Drag the badges to where you want them");
-            builder.add("spell_leveling.hud_screen.size", "Size: %s");
-            builder.add("spell_leveling.hud_screen.size.small", "Small");
-            builder.add("spell_leveling.hud_screen.size.medium", "Medium");
-            builder.add("spell_leveling.hud_screen.size.big", "Big");
-            builder.add("spell_leveling.hud_screen.reset", "Reset");
-            builder.add("spell_leveling.settings.config", "Settings");
-            builder.add("spell_leveling.settings.hud", "Move HUD");
+            builder.add("spell_leveling.hud.source", "Spell Leveling");
             builder.add("spell_leveling.config.title", "Spell Leveling");
             builder.add("spell_leveling.config.server_note", "XP settings belong to the server. Changing them here only matters in singleplayer or on the machine that hosts the world.");
             builder.add("spell_leveling.modifier.effect_attribute_multiplier", "Effect strength");
@@ -78,6 +98,7 @@ public final class SpellLevelingDataGenerator implements DataGeneratorEntrypoint
             builder.add("spell." + LevelingGroupEntries.BLAST_MASTERY.getNamespace() + "." + LevelingGroupEntries.BLAST_MASTERY.getPath() + ".name", "Blast Mastery");
             builder.add("spell." + LevelingGroupEntries.BLAST_MASTERY.getNamespace() + "." + LevelingGroupEntries.BLAST_MASTERY.getPath() + ".description", "Fire Blast jumps to one more target.");
             builder.add("spell_leveling.screen.group_level", "Group level %s");
+            builder.add("spell_leveling.screen.group_level_short", "Lv. %s");
             builder.add("spell_leveling.screen.group_modifiers", "Group level bonuses");
             builder.add("spell_leveling.screen.shared_with", "Shared with %s");
             builder.add("spell_leveling.screen.values_from", "Values from %s");

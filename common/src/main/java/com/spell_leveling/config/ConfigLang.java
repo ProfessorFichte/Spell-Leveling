@@ -43,7 +43,7 @@ public final class ConfigLang {
 
     private static void collect(Class<?> type, String parentKey, BiConsumer<String, String> translations) {
         for (Field field : type.getFields()) {
-            if (!isSetting(field)) {
+            if (!isSetting(field) || field.getType() == String.class) {
                 continue;
             }
             String key = parentKey + "." + field.getName();

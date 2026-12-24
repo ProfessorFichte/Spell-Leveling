@@ -23,6 +23,7 @@ import com.spell_leveling.SpellLeveling;
 import com.spell_leveling.command.LevelingCommands;
 import com.spell_leveling.group.LevelingGroupLoader;
 import com.spell_leveling.network.GroupsSyncPayload;
+import com.spell_leveling.network.LevelUpPayload;
 import com.spell_leveling.network.LevelingSync;
 import com.spell_leveling.network.ProgressRequestPayload;
 import com.spell_leveling.network.ProgressSyncPayload;
@@ -39,6 +40,7 @@ public final class SpellLevelingFabric implements ModInitializer {
 
         PayloadTypeRegistry.playS2C().register(GroupsSyncPayload.TYPE, GroupsSyncPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(ProgressSyncPayload.TYPE, ProgressSyncPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(LevelUpPayload.TYPE, LevelUpPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(ProgressRequestPayload.TYPE, ProgressRequestPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(ProgressRequestPayload.TYPE, (payload, context) -> payload.handle(context.player()));
         LevelingSync.setSender(ServerPlayNetworking::send);

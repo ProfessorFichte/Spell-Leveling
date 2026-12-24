@@ -2,6 +2,7 @@
   "color": 8440048,
   "icon": "minecraft:snowball",
   "max_level": 50,
+  "spell_icon": "wizards:frostbolt",
   "spells": {
     "wizards:frost_blizzard": {
       "modifiers": {

@@ -26,7 +26,7 @@ public final class GrindstoneXp {
             ResourceLocation id = ResourceLocation.tryParse(name);
             Spell spell = id == null ? null : registry.get(id);
             if (spell != null) {
-                XpEngine.awardDirect(player, id, config.xp + config.tier_bonus * spell.tier, "grindstone");
+                XpEngine.awardDirect(player, id, config.xp_per_tier * Math.max(1, spell.tier), "grindstone");
             }
         }
     }

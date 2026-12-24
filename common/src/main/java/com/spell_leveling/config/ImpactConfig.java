@@ -78,6 +78,7 @@ public class ImpactConfig implements ConfigData {
         status_effect.amplifier_max = Math.max(0, status_effect.amplifier_max);
         status_effect.max_stack_xp = Math.max(0, status_effect.max_stack_xp);
         status_effect.self_buff_factor = Math.max(0, status_effect.self_buff_factor);
+        status_effect.stash_max_xp = Math.max(0, status_effect.stash_max_xp);
         fire.xp = Math.max(0, fire.xp);
         spawn.entity_xp = Math.max(0, spawn.entity_xp);
         spawn.max_counted = Math.max(0, spawn.max_counted);
@@ -150,6 +151,9 @@ public class ImpactConfig implements ConfigData {
 
         @Comment("Multiplier on XP for effects the caster applies to themselves.")
         public double self_buff_factor = 0.5;
+
+        @Comment("Most XP one cast can earn from an effect that stacks up on the caster with every hit, like Slice and Dice. Only hits that raise the effect count. 0 removes the limit.")
+        public double stash_max_xp = 10;
     }
 
     public static class Fire {

@@ -21,7 +21,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 
-/** Group level derived from the spell levels of a group; nothing of it is stored. */
+/** Group level: the average or sum of the spell levels, or the level of the group's own XP pool. Only the pool is stored. */
 public final class GroupLevel {
     private static final String ID_PREFIX = "group/";
     private static final String POOL_PREFIX = "group_xp/";

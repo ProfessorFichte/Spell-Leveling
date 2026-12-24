@@ -20,6 +20,7 @@ public final class XpEvents {
             }
             XpEngine.idOf(args.spell()).ifPresent(id -> {
                 SummonCast.reset(player.getUUID(), id);
+                StashXp.reset(player.getUUID(), id);
                 if (args.action() == SpellCast.Action.RELEASE) {
                     ChannelXp.close(player, id);
                 }

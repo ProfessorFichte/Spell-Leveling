@@ -83,6 +83,7 @@ public final class LevelingCodecs {
     public static final Codec<LevelingGroup> GROUP = RecordCodecBuilder.create(instance -> instance.group(
             ResourceLocation.CODEC.optionalFieldOf("icon", ResourceLocation.withDefaultNamespace("book")).forGetter(LevelingGroup::icon),
             ResourceLocation.CODEC.optionalFieldOf("spell_icon").forGetter(LevelingGroup::spellIcon),
+            ResourceLocation.CODEC.optionalFieldOf("icon_texture").forGetter(LevelingGroup::iconTexture),
             Codec.INT.optionalFieldOf("color", 0x80FF20).forGetter(LevelingGroup::color),
             Codec.INT.optionalFieldOf("max_level", -1).forGetter(LevelingGroup::maxLevel),
             Codec.DOUBLE.optionalFieldOf("xp_multiplier", 1.0).forGetter(LevelingGroup::xpMultiplier),
