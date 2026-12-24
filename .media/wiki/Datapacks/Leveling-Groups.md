@@ -4,7 +4,7 @@ A leveling group is one json file. It says which spells can level, how much XP a
 
 The file goes into `data/<namespace>/leveling_group/<name>.json`, in a datapack or in a mod. `/reload` picks up changes.
 
-A spell can be listed in more than one group. It then shows up in the tab of each of them, but only one group counts: the one whose id comes first alphabetically is its main group. Level, XP curve, max level, multiplier, bonuses and rewards all come from the main group, never mixed from several. In the other tabs the spell shows the same level and the tooltip says which group the values come from. The log mentions it once on loading. Group commands (`group level`, `group xp`, `reset ... group`) skip spells whose main group is a different one.
+A spell can be listed in more than one group. It then shows up in the tab of each of them, but only one group counts: the one whose id comes first alphabetically is its main group. Level, XP curve, max level, multiplier, bonuses and rewards all come from the main group, never mixed from several. XP bars are the exception: every group in `xp` mode that lists the spell gets its share. In the other tabs the spell shows the same level and the tooltip says which group the values come from. The log mentions it once on loading. Group commands (`group level`, `group xp`, `reset ... group`) skip spells whose main group is a different one.
 
 ## A full example
 
@@ -47,6 +47,7 @@ If you leave out `max_level` or set it to `-1`, the group levels endlessly. The 
 | `group_level` | no | optional bonuses from the level of the whole group, see [Group level](#group-level) |
 | `icon` | no | item shown on the tab, default `minecraft:book` |
 | `spell_icon` | no | a spell id whose icon is shown on the tab instead of the item |
+| `icon_texture` | no | path of any square texture for the tab, e.g. `my_pack:textures/gui/fire.png`. Goes before `spell_icon` and `icon` |
 | `color` | no | color of the XP bar and the tab accents, as a decimal number |
 | `max_level` | no | highest level, leave it out or use `-1` for no limit |
 | `xp_multiplier` | no | scales all XP gained in this group, default 1 |

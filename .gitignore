@@ -1,21 +1,23 @@
-# Gradle & build output
 .gradle/
 build/
-/libs
-
-# Dev runs
-/fabric/run/
-/neoforge/run/
-
-# IDE
-/.idea
-*.iml
 out/
-
-# Datagen cache & Architectury
-.cache/
-.architectury-transformer
-
-# Local only
-/backups/
+classes/
+run/
+runs/
+.architectury-transformer/
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+*.launch
+logs/
 *.log
+.DS_Store
+Thumbs.db
+common/src/main/generated/.cache/
+/backups/

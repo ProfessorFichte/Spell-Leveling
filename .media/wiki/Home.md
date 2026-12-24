@@ -9,7 +9,7 @@
 
 </div>
 
-Every Spell Engine spell gets its own level. You use a spell, it earns XP, it levels up, and that one spell gets stronger: more power, more crit, a shorter cooldown, more range and so on. Every player has their own progress. Mobs and summons never level anything.
+I wanted spells to grow with you, so every Spell Engine spell gets its own level. You use a spell, it earns XP, it levels up, and that one spell gets stronger: more power, more crit, a shorter cooldown, more range and so on. Everyone has their own progress. Mobs and summons never level anything.
 
 Works with Spell Engine 1.10.9 or newer on Minecraft 1.21.1, Fabric and NeoForge.
 
@@ -19,7 +19,7 @@ Works with Spell Engine 1.10.9 or newer on Minecraft 1.21.1, Fabric and NeoForge
 
 ## The short version
 
-- Press **K** to open the level screen.
+- Press **K** to open the RPG Hub, then pick Spell Leveling.
 - A spell shows up there after you cast it once.
 - Casting gives 1 XP. Hitting, killing, healing, buffing and so on give more.
 - The first XP makes a spell level 1. Each level after that costs more than the one before.
@@ -40,7 +40,7 @@ Works with Spell Engine 1.10.9 or newer on Minecraft 1.21.1, Fabric and NeoForge
 - [Config](Config): the four config files.
 - [Commands](Commands): all `/spell_leveling` commands.
 
-There's also a [curve explorer](curve-explorer.html), a small page with sliders where you can try out XP and bonus curves before you write them into a group file. A GitHub wiki can't run scripts, so it's a separate file. Download it and open it in a browser, or host it with GitHub Pages.
+I also made a [curve explorer](curve-explorer.html), a small page with sliders to try out XP and bonus curves before you put them in a group file. GitHub wiki pages can't run scripts, so it's a separate file. Download it and open it in your browser, or host it with GitHub Pages.
 
 ## For mod developers
 

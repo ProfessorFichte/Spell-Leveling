@@ -2,7 +2,7 @@
 
 ## Required mods
 
-Spell Leveling needs Spell Engine (1.10.9 or newer, below 1.11), Spell Power (1.6.0 or newer, below 1.7) and Cloth Config. Fabric also needs Fabric API. Mod Menu is optional on Fabric.
+Spell Leveling needs Spell Engine (1.10.9 or newer, below 1.11), Spell Power (1.6.0 or newer, below 1.7), More RPG Library (2.9.0 or newer) and Cloth Config. Fabric also needs Fabric API. Mod Menu is optional on Fabric.
 
 ## Spells from other mods
 
@@ -27,4 +27,6 @@ Put your own spells into your own group file, see [Leveling Groups](Leveling-Gro
 
 ## Spell Engine changes
 
-The level lines in Spell Engine's spell tooltip are added with optional mixins, so they don't crash the game when Spell Engine renames something. On the client the mod checks the Spell Engine classes and fields it relies on on the client when the game starts up and writes a warning to the log if one is missing. If the numbers in a tooltip look wrong after a Spell Engine update, look for that warning.
+The level line in Spell Engine's spell tooltip is added with an optional mixin, so it doesn't crash the game when Spell Engine renames something. The damage, healing, range and duration in that tooltip already include the level bonuses, More RPG Library takes care of that part.
+
+On the client both mods check the Spell Engine classes they rely on when the game starts and write a warning to the log if something is missing. If the numbers in a tooltip look wrong after a Spell Engine update, look for that warning.

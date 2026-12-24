@@ -10,10 +10,12 @@ flowchart LR
     B --> C[Cooldown weight]
     C --> D[Global multiplier]
     D --> E[Group or spell multiplier]
-    E --> F[Rounded, at least 1 XP]
+    E --> F[Whole XP, at least 1]
 ```
 
 Cast XP and grindstone XP skip the cooldown weight.
+
+XP is paid in whole points. What is left over is remembered and counts toward the next award, for each spell and each group bar. Leftovers are not saved, they are gone after logging out.
 
 ## Casting
 
@@ -51,6 +53,7 @@ At most one heal award per spell every 20 ticks.
 | --- | --- |
 | Status effect applied | 1, plus 1 per amplifier level (up to 5), plus 3 when a stacking effect reaches its maximum |
 | Effect on yourself | half of the above |
+| Effect that stacks on you with every hit, like Slice and Dice | the same, but only for hits that raise the effect, up to 10 per cast |
 | Fire | 2 |
 | Spawned entity (traps, walls) | 1 each, every further one pays 80 percent of the one before, up to 5 |
 | Extra summoned entity | 1 each beyond the first, same falloff |
@@ -71,7 +74,8 @@ When a spell protects its target, the damage and harmful effects the shield keep
 | A harmful effect the shield kept away | 1, plus 1 per amplifier level |
 | Most XP one shield can pay | 10 |
 
-- This works for spells that use Spell Engine's protection effects, like Frost Shield and Divine Protection, and for spells with an immunity impact. Nothing has to be set up in the group file.
+- This works for spells that use Spell Engine's protection effects, like Divine Protection, and for spells with an immunity impact. Nothing has to be set up in the group file.
+- Effects that block hits in their own way, like Frost Shield, are listed in the effect tag `spell_leveling:shields` (`data/spell_leveling/tags/mob_effect/shields.json`). Add the shield effects of other mods there.
 - Only hits from another living entity count, so standing in a campfire with your shield up pays nothing.
 - At most one blocked hit every 10 ticks counts.
 
@@ -101,7 +105,7 @@ If you let go early or get interrupted, the channel is paid out 2 seconds later 
 
 ## Grindstone
 
-Grinding a spell scroll or spell book in a grindstone gives 5 XP for every spell on it, plus 2 per spell tier. Can be turned off.
+Grinding a spell scroll or spell book in a grindstone gives 10 XP per spell tier for every spell on it, so a tier 3 spell gets 30 XP. A spell without a tier counts as tier 1. Like a scroll, a spell book turns into paper when you grind it. Can be turned off.
 
 ## Cooldown weight
 

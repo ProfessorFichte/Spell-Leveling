@@ -2,7 +2,7 @@
 
 Four files in `config/spell_leveling/`. Every setting has a comment in the file, and the same text shows as a tooltip in the settings screen.
 
-You can edit the files by hand, or use the settings screen: the **Options** button in the level screen, Mod Menu on Fabric, or the mod list on NeoForge.
+You can edit the files by hand, or use the settings screen: Mod Menu on Fabric, or the mod list on NeoForge.
 
 `server.json5`, `delivery.json5` and `impact.json5` belong to the server. On a multiplayer server only the server's files count.
 
@@ -11,14 +11,13 @@ You can edit the files by hand, or use the settings screen: the **Options** butt
 | Section | Setting | Default | Meaning |
 | --- | --- | --- | --- |
 | `general` | `global_multiplier` | 1.0 | scales all XP from every source |
-| | `level_up_message` | true | level up message above the hotbar, and the chat message for a level reward |
-| | `level_up_sound` | true | sound on level up, only the player who leveled hears it |
+| | `level_up_message` | true | level up message above the hotbar, and the chat messages for group levels and rewards. Players can override it in `client.json5` |
+| | `level_up_sound` | true | sound on level up, only the player who leveled hears it. Players can override it in `client.json5` |
 | | `debug_log` | false | log every XP decision with the `[SL-XP]` tag |
 | `cast` | `xp` | 1 | XP per successful cast |
 | | `throttle_ticks` | 10 | minimum ticks between two cast awards for the same spell |
 | `grindstone` | `enabled` | true | XP for grinding spell scrolls and spell books |
-| | `xp` | 5 | XP per spell on the item |
-| | `tier_bonus` | 2 | extra XP per spell tier |
+| | `xp_per_tier` | 10 | XP per spell tier for every spell on the item. A spell without a tier counts as tier 1 |
 | `cooldown_weight` | `enabled` | true | scale XP by the spell's cooldown |
 | | `reference_seconds` | 8 | a spell with this cooldown earns exactly the listed XP |
 | | `exponent` | 0.5 | how strongly the cooldown matters |
@@ -73,6 +72,7 @@ You can edit the files by hand, or use the settings screen: the **Options** butt
 | | `amplifier_max` | 5 |
 | | `max_stack_xp` | 3 |
 | | `self_buff_factor` | 0.5 |
+| | `stash_max_xp` | 10 |
 | `fire` | `xp` | 2 |
 | `spawn` | `entity_xp` | 1 |
 | | `max_counted` | 5 |
@@ -107,14 +107,10 @@ What each of these pays for is explained in [XP Sources](XP-Sources).
 | Section | Setting | Default | Meaning |
 | --- | --- | --- | --- |
 | `gui` | `refresh_ticks` | 20 | ticks between progress refreshes while the level screen is open |
+| | `last_tab` | empty | the tab that was open last, saved by the level screen |
 | `tooltip` | `show_level` | true | spell level line in Spell Engine tooltips |
 | `hud` | `enabled` | true | show the HUD badges |
-| | `size` | MEDIUM | SMALL, MEDIUM or BIG |
-| | `anchor` | TOP_LEFT | screen corner the badges are placed from |
-| | `offset_x` | 4 | distance from the left or right edge |
-| | `offset_y` | 4 | distance from the top or bottom edge |
-| | `max_count` | 3 | most badges at once |
-| | `fade_delay_ticks` | 60 | how long a badge stays after the last XP |
-| | `fade_ticks` | 20 | how long the fade out takes |
+| `level_up` | `message` | SERVER | your own choice for level up messages: `SERVER` follows the server, `ON` and `OFF` override it |
+| | `sound` | SERVER | the same for the level up sound |
 
-`anchor` and the offsets are easier to set by dragging in **Options > Move HUD**.
+Position, size, how many badges show at once and how long they stay are shared with my other mods and live in `config/mrpg_lib/hud_client.json` (More RPG Library). More RPG Library has its own settings screen for them in Mod Menu or the mod list.

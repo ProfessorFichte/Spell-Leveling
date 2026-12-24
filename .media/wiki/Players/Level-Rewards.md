@@ -17,7 +17,7 @@ A spell can hand out other spells at set levels. Usually that's a modifier spell
 
 ## Included examples
 
-The mod ships two reward spells for the Wizards' fire spells:
+I added two reward spells for the Wizards' fire spells:
 
 - **Fireball Mastery** unlocks at Fireball level 50. The Fireball jumps to one more target.
 - **Blast Mastery** unlocks at group level 20 of `spell_leveling:wizards_fire`. Fire Blast jumps to one more target.

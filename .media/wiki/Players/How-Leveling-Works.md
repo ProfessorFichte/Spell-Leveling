@@ -1,8 +1,8 @@
 # How Leveling Works
 
-Every Spell Engine spell has its own level. You use a spell, it earns XP, it levels up, and that one spell gets stronger: more power, more crit, a shorter cooldown, more range and so on.
+Every Spell Engine spell has its own level. You use it, it earns XP, it levels up, and that one spell gets stronger: more power, more crit, a shorter cooldown, more range and so on.
 
-Every player has their own progress. Only players level up. Mobs and summons never get any of it.
+Everyone has their own progress. Only players level up. Mobs and summons don't get any XP.
 
 ## Levels
 
@@ -36,7 +36,7 @@ A spell can be listed in more than one group. It then shows up in the tab of eac
 | Summons | what a summon hits or casts counts for the spell that summoned it, up to a limit per cast (kills are not limited) |
 | Channeled spells | collected while you channel and paid once at the end |
 | Shields like Frost Shield or Divine Protection | for every hit the shield blocked and every harmful effect it kept away, paid when the shield ends |
-| Grinding a spell scroll or spell book in a grindstone | 5 per spell on it, plus 2 per spell tier |
+| Grinding a spell scroll or spell book in a grindstone | 10 per spell tier, for every spell on it |
 
 Spells with a long cooldown earn more XP than spells you can spam. Hitting many targets at once and hitting the same target over and over pay less each time, so farming does not work well.
 
