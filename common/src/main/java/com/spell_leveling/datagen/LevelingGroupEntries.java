@@ -88,7 +88,7 @@ public final class LevelingGroupEntries {
                     spell("whirlwind", mods().add(ModifierField.POWER_MULTIPLIER, power()).add(ModifierField.CRITICAL_CHANCE_BONUS, linear(0.1, 50)).add(ModifierField.COOLDOWN_DURATION_DEDUCT, cooldown(30))))));
 
     public static final Entry ARCHERS = add("archers", "Archery", new LevelingGroup(
-            ResourceLocation.withDefaultNamespace("bow"),
+            ResourceLocation.fromNamespaceAndPath("archers", "ranger_armor_head"),
             0x6BB04A,
             50,
             1.0,
