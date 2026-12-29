@@ -63,17 +63,15 @@ public final class LevelingGroups {
         SpellLevelModifiers.clearCache();
     }
 
-    /** Spells whose primary group is the given one. */
     public static List<ResourceLocation> primarySpells(ResourceLocation groupId) {
         return primarySpells.getOrDefault(groupId, List.of());
     }
 
-    /** Every group the spell is listed in, alphabetically; the first one is the primary group. */
+    // Alphabetical, the first one is the primary group.
     public static List<ResourceLocation> groupsOf(ResourceLocation spellId) {
         return groupsOfSpell.getOrDefault(spellId, List.of());
     }
 
-    /** The group whose XP pool a passive spell feeds, if any. */
     public static Optional<ResourceLocation> groupOfPassive(ResourceLocation spellId) {
         return Optional.ofNullable(groupOfPassive.get(spellId));
     }

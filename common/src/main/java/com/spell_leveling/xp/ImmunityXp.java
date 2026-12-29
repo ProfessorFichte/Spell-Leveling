@@ -27,7 +27,7 @@ import net.spell_engine.api.entity.LivingEntityImmunity;
 import net.spell_engine.api.spell.Spell;
 
 public final class ImmunityXp {
-    /** Effects that stop hits with their own code instead of Spell Engine's Protection. */
+    // Effects that stop hits with their own code instead of Spell Engine's Protection.
     public static final TagKey<MobEffect> SHIELD_EFFECTS = TagKey.create(Registries.MOB_EFFECT, ResourceLocation.fromNamespaceAndPath(SpellLeveling.MOD_ID, "shields"));
 
     private static final class Shield {

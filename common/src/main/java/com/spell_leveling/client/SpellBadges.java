@@ -13,7 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.spell_engine.client.util.SpellRender;
 
-/** Turns spell XP gains into badges on the shared More RPG Library HUD. */
 public final class SpellBadges {
     // Namespace spell_leveling, so the library picks up assets/spell_leveling/textures/gui/sprites/hud/badge.png
     public static final ResourceLocation SOURCE = ResourceLocation.fromNamespaceAndPath(SpellLeveling.MOD_ID, "spell_xp");

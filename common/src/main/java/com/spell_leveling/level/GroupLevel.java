@@ -21,7 +21,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 
-/** Group level: the average or sum of the spell levels, or the level of the group's own XP pool. Only the pool is stored. */
+// Only the XP pool is stored, average and sum come from the spell levels.
 public final class GroupLevel {
     private static final String ID_PREFIX = "group/";
     private static final String POOL_PREFIX = "group_xp/";
@@ -52,7 +52,6 @@ public final class GroupLevel {
         return (int) Math.min(level, Integer.MAX_VALUE);
     }
 
-    /** Key of the group's own XP pool inside the player's progress map. */
     public static ResourceLocation poolKey(ResourceLocation groupId) {
         return ResourceLocation.fromNamespaceAndPath(groupId.getNamespace(), POOL_PREFIX + groupId.getPath());
     }
@@ -69,7 +68,7 @@ public final class GroupLevel {
         return group.groupLevel().map(LevelingGroup.GroupLevelSettings::maxLevel).orElse(-1);
     }
 
-    /** Entry with the pool's curve and cap, so the spell-level commands can drive the pool too. */
+    // Has the pool's curve and cap, so the spell-level commands can drive the pool too.
     public static LevelingGroup.SpellEntry poolEntry(LevelingGroup group) {
         return new LevelingGroup.SpellEntry(Map.of(), Optional.of(poolMaxLevel(group)), Optional.empty(), Optional.of(poolCurve(group)),
                 List.of(), Optional.empty(), List.of());
