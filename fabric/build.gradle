@@ -102,8 +102,7 @@ remapJar {
 }
 
 // Publishing configuration
-// project.version has no Minecraft version here, the other mods publish as x.y.z+1.21.1.
-def releaseVersion = "${rootProject.mod_version}+${rootProject.minecraft_version}-${platform}"
+def releaseVersion = "${project.version}-${platform}"
 def releaseTypeName = (project.findProperty('release_type') ?: 'beta').toString()
 
 // Local convenience alias -- CI invokes the per-destination publish tasks directly.
