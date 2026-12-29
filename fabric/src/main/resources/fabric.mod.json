@@ -12,7 +12,7 @@
     "sources": "https://github.com/ProfessorFichte/Spell-Leveling",
     "issues": "https://github.com/ProfessorFichte/Spell-Leveling/issues"
   },
-  "license": "MIT",
+  "license": "ARR",
   "environment": "*",
   "entrypoints": {
     "main": [

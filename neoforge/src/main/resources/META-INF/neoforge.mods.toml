@@ -1,7 +1,7 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
 issueTrackerURL = "https://github.com/ProfessorFichte/Spell-Leveling/issues"
-license = "MIT"
+license = "ARR"
 
 [[mods]]
 modId = "spell_leveling"
