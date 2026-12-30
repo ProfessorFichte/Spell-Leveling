@@ -138,6 +138,12 @@
           "breakeven_level": 10,
           "max": 13.5,
           "start": -4.5
+        },
+        "power_multiplier": {
+          "breakeven_level": 10,
+          "max": 0.5,
+          "rate": 0.04,
+          "start": -0.2
         }
       }
     },

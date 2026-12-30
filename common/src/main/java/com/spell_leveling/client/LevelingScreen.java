@@ -3,6 +3,7 @@ package com.spell_leveling.client;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import com.spell_leveling.group.LevelingGroup;
@@ -245,10 +246,12 @@ public final class LevelingScreen extends Screen {
             drawEmpty(graphics);
             return;
         }
-        drawShadowed(graphics, selected.name(), left + GuiTextures.LIST_X, top + 7, 0xFF000000 | selected.group().color());
+        int titleLeft = left + GuiTextures.TRACK_X + GuiTextures.SCROLLER_WIDTH - font.width(title);
+        Component groupName = ellipsis(selected.name(), titleLeft - 6 - left - GuiTextures.LIST_X);
+        drawShadowed(graphics, groupName, left + GuiTextures.LIST_X, top + 7, 0xFF000000 | selected.group().color());
         if (selected.groupLevel() >= 0 && !GroupLevel.pooled(selected.group())) {
-            int levelX = left + GuiTextures.LIST_X + font.width(selected.name()) + 8;
-            int free = left + GuiTextures.TRACK_X + GuiTextures.SCROLLER_WIDTH - font.width(title) - 6 - levelX;
+            int levelX = left + GuiTextures.LIST_X + font.width(groupName) + 8;
+            int free = titleLeft - 6 - levelX;
             Component levelLabel = Component.translatable("spell_leveling.screen.group_level", selected.groupLevel());
             if (font.width(levelLabel) > free) {
                 levelLabel = Component.translatable("spell_leveling.screen.group_level_short", selected.groupLevel());
@@ -324,10 +327,17 @@ public final class LevelingScreen extends Screen {
         graphics.setColor(1f, 1f, 1f, 1f);
         graphics.drawString(font, Language.getInstance().getVisualOrder(font.substrByWidth(row.name(), GuiTextures.LIST_WIDTH - 4 - 26)), textX, y + 3, 0xFFFFFFFF, true);
         drawBar(graphics, row, textX, y + 13, color);
-        graphics.drawString(font, levelText(row), textX, y + 20, color, true);
+        Component level = levelText(row);
         Component xp = row.atMax()
                 ? Component.translatable("spell_leveling.screen.max")
                 : Component.translatable("spell_leveling.screen.xp", row.progress().xp(), row.needed());
+        if (font.width(level) + font.width(xp) + 4 > GuiTextures.BAR_WIDTH && !row.atMax()) {
+            xp = Component.translatable("spell_leveling.screen.xp", compact(row.progress().xp()), compact(row.needed()));
+        }
+        if (font.width(level) + font.width(xp) + 4 > GuiTextures.BAR_WIDTH) {
+            level = Component.translatable("spell_leveling.screen.group_level_short", row.progress().level());
+        }
+        graphics.drawString(font, level, textX, y + 20, color, true);
         graphics.drawString(font, xp, textX + GuiTextures.BAR_WIDTH - font.width(xp), y + 20, 0xFFB0B0B0, false);
     }
 
@@ -374,6 +384,24 @@ public final class LevelingScreen extends Screen {
         if (hovered != null) {
             graphics.renderComponentTooltip(font, rowTooltip(selected, hovered), mouseX, mouseY);
         }
+    }
+
+    private Component ellipsis(Component text, int maxWidth) {
+        if (font.width(text) <= maxWidth) {
+            return text;
+        }
+        return Component.literal(font.plainSubstrByWidth(text.getString(), maxWidth - font.width("…")).stripTrailing() + "…");
+    }
+
+    private static String compact(long value) {
+        String[] units = {"", "k", "M", "B", "T", "Q"};
+        double scaled = value;
+        int unit = 0;
+        while (scaled >= 1000 && unit < units.length - 1) {
+            scaled /= 1000;
+            unit++;
+        }
+        return unit == 0 ? String.valueOf(value) : String.format(Locale.ROOT, scaled < 100 ? "%.1f%s" : "%.0f%s", scaled, units[unit]);
     }
 
     private static Component levelText(Row row) {

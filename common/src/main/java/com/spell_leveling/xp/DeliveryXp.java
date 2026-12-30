@@ -34,6 +34,9 @@ public final class DeliveryXp {
     public static void enter(Entity entity) {
         if (!entity.level().isClientSide && (entity instanceof SummonLaunchAccess access && access.spell_leveling$launchSpell() != null || carriesSpell(entity))) {
             STACK.get().push(entity);
+            if (entity instanceof SpellCloud cloud && ownerOf(entity) instanceof ServerPlayer player && carriesSpell(entity)) {
+                ChannelXp.keepAlive(player, cloud.getSpellEntry());
+            }
         }
     }
 
@@ -55,6 +58,10 @@ public final class DeliveryXp {
 
     public static Entity currentDelivery() {
         return STACK.get().peek();
+    }
+
+    public static boolean inCloud() {
+        return STACK.get().peek() instanceof SpellCloud cloud && carriesSpell(cloud);
     }
 
     public static void recordHit(Entity target) {
@@ -130,7 +137,9 @@ public final class DeliveryXp {
                     awardMiss(player, id);
                 }
             } else if (entity instanceof SpellCloud) {
+                STACK.get().push(entity);
                 XpEngine.award(player, id, groupXp(config.delivery.cloud.target_xp, hits, config.delivery.cloud.max_targets, config), XpDebug.on() ? "cloud " + hits + " targets" : null);
+                exit(entity);
             } else {
                 XpEngine.award(player, id, extraXp(config.delivery.projectile.extra_hit_xp, hits, config.delivery.projectile.extra_hit_max, config), XpDebug.on() ? "extra_hit " + hits + " targets" : null);
             }

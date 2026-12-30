@@ -38,6 +38,8 @@
   "spell_leveling.config.delivery.channel.timeout_ticks.tooltip": "Ticks without activity after which an interrupted channel is paid out.",
   "spell_leveling.config.delivery.channel.tooltip": "Channeled spells pay once when the channel ends.",
   "spell_leveling.config.delivery.cloud": "Cloud",
+  "spell_leveling.config.delivery.cloud.cap_multiplier": "Cap Multiplier",
+  "spell_leveling.config.delivery.cloud.cap_multiplier.tooltip": "The clouds of one cast pay once when they end, at most this many times the XP one hit pays on a single target, not counting cast XP. 0 turns the limit off.",
   "spell_leveling.config.delivery.cloud.max_targets": "Max Targets",
   "spell_leveling.config.delivery.cloud.max_targets.tooltip": "Most targets counted per cloud.",
   "spell_leveling.config.delivery.cloud.target_xp": "Target XP",

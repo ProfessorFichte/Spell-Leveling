@@ -11,6 +11,7 @@ import java.util.UUID;
 import com.spell_leveling.group.LevelingGroup;
 import com.spell_leveling.group.LevelingGroups;
 
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.spell_engine.api.spell.Spell;
@@ -22,10 +23,15 @@ public final class ChannelXp {
     }
 
     private static final class Session {
+        final boolean cloud;
         double hitXp;
         double stackBase;
         long lastActivity;
         final Set<Long> seconds = new HashSet<>();
+
+        Session(boolean cloud) {
+            this.cloud = cloud;
+        }
     }
 
     private static final Map<Key, Session> SESSIONS = new HashMap<>();
@@ -38,15 +44,19 @@ public final class ChannelXp {
     private static Session session(ServerPlayer player, ResourceLocation spell) {
         Key key = new Key(player.getUUID(), spell);
         Session session = SESSIONS.get(key);
-        if (session != null || !isChannel(player, spell)) {
+        if (session != null) {
             return session;
+        }
+        boolean channel = isChannel(player, spell);
+        if (!channel && !DeliveryXp.inCloud()) {
+            return null;
         }
         long now = player.level().getGameTime();
         SESSIONS.values().removeIf(old -> now - old.lastActivity > 6000);
-        session = new Session();
+        session = new Session(!channel);
         SESSIONS.put(key, session);
         if (XpDebug.on()) {
-            XpDebug.log(player.getName().getString() + " " + spell.getPath() + " channel session opened");
+            XpDebug.log(player.getName().getString() + " " + spell.getPath() + " " + (channel ? "channel" : "cloud") + " session opened");
         }
         return session;
     }
@@ -84,6 +94,13 @@ public final class ChannelXp {
             session.seconds.add(now / 20);
             session.lastActivity = now;
         }
+    }
+
+    public static void keepAlive(ServerPlayer player, Holder<Spell> spell) {
+        if (SESSIONS.isEmpty()) {
+            return;
+        }
+        XpEngine.idOf(spell).map(id -> SESSIONS.get(new Key(player.getUUID(), id))).ifPresent(session -> session.lastActivity = player.level().getGameTime());
     }
 
     public static void close(ServerPlayer player, ResourceLocation spell) {
@@ -124,15 +141,19 @@ public final class ChannelXp {
         SESSIONS.clear();
     }
 
-    private static double cap(ServerPlayer player, ResourceLocation spell, XpConfig config) {
+    private static double cap(ServerPlayer player, ResourceLocation spell, boolean cloud, XpConfig config) {
         Optional<Double> override = LevelingGroups.forSpell(spell).map(LevelingGroups.Resolved::entry).flatMap(LevelingGroup.SpellEntry::channelMaxXp);
         if (override.isPresent()) {
             return Math.max(0, override.get());
         }
-        double perTick = config.delivery.channel.cap_multiplier <= 0 ? 0 : SpellRegistry.from(player.level()).getHolder(spell)
+        double multiplier = cloud ? config.delivery.cloud.cap_multiplier : config.delivery.channel.cap_multiplier;
+        double perTick = multiplier <= 0 ? 0 : SpellRegistry.from(player.level()).getHolder(spell)
                 .map(holder -> ImpactXp.singleTargetXp(SpellModifiers.extendedImpactsOf(player, holder).impacts(), config))
                 .orElse(0.0);
-        return perTick > 0 ? perTick * config.delivery.channel.cap_multiplier : config.delivery.channel.max_xp;
+        if (perTick > 0) {
+            return perTick * multiplier;
+        }
+        return cloud ? Double.MAX_VALUE : config.delivery.channel.max_xp;
     }
 
     private static void pay(ServerPlayer player, ResourceLocation spell, Session session) {
@@ -143,11 +164,11 @@ public final class ChannelXp {
             }
             return;
         }
-        double sustain = (session.seconds.size() - 1) * config.delivery.channel.sustain_xp;
+        double sustain = session.cloud ? 0 : (session.seconds.size() - 1) * config.delivery.channel.sustain_xp;
         double stack = session.stackBase * config.impact.status_effect.self_buff_factor;
-        double cap = cap(player, spell, config);
+        double cap = cap(player, spell, session.cloud, config);
         double total = Math.min(cap, session.hitXp + stack + sustain);
-        String label = XpDebug.on() ? String.format("channel summary: hits %.2f + stack %.2f + sustain %.2f over %d s, cap %.1f", session.hitXp, stack, sustain, session.seconds.size(), cap) : null;
+        String label = XpDebug.on() ? String.format((session.cloud ? "cloud" : "channel") + " summary: hits %.2f + stack %.2f + sustain %.2f over %d s, cap %.1f", session.hitXp, stack, sustain, session.seconds.size(), cap) : null;
         XpEngine.pay(player, spell, total, label, true);
     }
 }

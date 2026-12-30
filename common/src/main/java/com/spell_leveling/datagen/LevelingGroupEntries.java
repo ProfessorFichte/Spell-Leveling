@@ -155,7 +155,7 @@ public final class LevelingGroupEntries {
                     spell("holy_beam", mods().add(ModifierField.POWER_MULTIPLIER, power()).add(ModifierField.CRITICAL_CHANCE_BONUS, linear(0.1, 50)).add(ModifierField.COOLDOWN_DURATION_DEDUCT, cooldown(10))),
                     spell("circle_of_healing", mods().add(ModifierField.POWER_MULTIPLIER, power()).add(ModifierField.RANGE_ADD, linear(3, 50)).add(ModifierField.COOLDOWN_DURATION_DEDUCT, cooldown(10))),
                     spell("barrier", mods().add(ModifierField.SPAWN_DURATION_ADD, linear(5, 50)).add(ModifierField.COOLDOWN_DURATION_DEDUCT, cooldown(40))),
-                    spell("lightwell", mods().add(ModifierField.COOLDOWN_DURATION_DEDUCT, cooldown(45)).helper("paladins:lightwell_heal")),
+                    spell("lightwell", mods().add(ModifierField.POWER_MULTIPLIER, power()).add(ModifierField.COOLDOWN_DURATION_DEDUCT, cooldown(45)).helper("paladins:lightwell_heal")),
                     spell("levitate", mods().add(ModifierField.EFFECT_DURATION_ADD, linear(3, 50)).add(ModifierField.COOLDOWN_DURATION_DEDUCT, cooldown(24))),
                     spell("penance", mods().add(ModifierField.POWER_MULTIPLIER, power()).add(ModifierField.EFFECT_DURATION_ADD, linear(3, 50)).add(ModifierField.RANGE_ADD, linear(5, 50)).add(ModifierField.COOLDOWN_DURATION_DEDUCT, cooldown(12))))));
 

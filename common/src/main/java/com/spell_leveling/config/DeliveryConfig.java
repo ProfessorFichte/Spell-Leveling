@@ -35,6 +35,7 @@ public class DeliveryConfig implements ConfigData {
         projectile.extra_hit_max = Math.max(0, projectile.extra_hit_max);
         cloud.target_xp = Math.max(0, cloud.target_xp);
         cloud.max_targets = Math.max(0, cloud.max_targets);
+        cloud.cap_multiplier = Math.max(0, cloud.cap_multiplier);
         melee.extra_target_bonus_xp = Math.max(0, melee.extra_target_bonus_xp);
         melee.max_extra_targets = Math.max(0, melee.max_extra_targets);
         melee.damage_xp_factor = Math.max(0, melee.damage_xp_factor);
@@ -68,6 +69,9 @@ public class DeliveryConfig implements ConfigData {
 
         @Comment("Most targets counted per cloud.")
         public int max_targets = 10;
+
+        @Comment("The clouds of one cast pay once when they end, at most this many times the XP one hit pays on a single target, not counting cast XP. 0 turns the limit off.")
+        public double cap_multiplier = 3;
     }
 
     public static class Melee {
